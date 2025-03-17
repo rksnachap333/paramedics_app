@@ -1,0 +1,217 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="@dimen/_20sdp">
+
+    <com.cloud.paramedics.utils.CustomTextView
+        android:id="@+id/title"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:text="@string/stethoscope"
+        android:textColor="@color/colorBlack"
+        android:textSize="@dimen/_12sdp"
+        app:fontName="@string/bold" />
+
+    <ImageView
+        android:id="@+id/deviceImage"
+        android:layout_width="@dimen/_50sdp"
+        android:layout_height="@dimen/_50sdp"
+        android:layout_below="@id/title"
+        android:layout_centerInParent="true"
+        android:layout_gravity="center"
+        android:layout_marginTop="@dimen/_12sdp"
+        android:background="@drawable/ic_stethoscope_white"
+        android:rotation="45" />
+
+    <LinearLayout
+        android:id="@+id/viewLayout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/deviceImage"
+        android:layout_marginTop="@dimen/_10sdp"
+        android:background="@drawable/background_curved_square"
+        android:orientation="vertical"
+        android:padding="@dimen/_10sdp">
+
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:weightSum="2">
+
+            <com.cloud.paramedics.utils.CustomTextView
+                android:id="@+id/hint_power"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="0.8"
+                android:gravity="start"
+                android:text="Power"
+                android:textColor="@color/text_color_grey"
+                android:textSize="@dimen/_10sdp"
+                app:fontName="@string/regular" />
+
+            <com.cloud.paramedics.utils.CustomTextView
+                android:id="@+id/tv_power"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1.2"
+                android:gravity="end"
+                android:textColor="@color/colorAccent"
+                android:textSize="@dimen/_10sdp"
+                app:fontName="@string/regular"
+                tools:text="120/92 mmHg" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:weightSum="2">
+
+            <com.cloud.paramedics.utils.CustomTextView
+                android:id="@+id/hint_heart_rate"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="0.8"
+                android:gravity="start"
+                android:text="Heart rate"
+                android:textColor="@color/text_color_grey"
+                android:textSize="@dimen/_10sdp"
+                app:fontName="@string/regular" />
+
+            <com.cloud.paramedics.utils.CustomTextView
+                android:id="@+id/tv_heart_rate"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1.2"
+                android:gravity="end"
+                android:textColor="@color/colorAccent"
+                android:textSize="@dimen/_10sdp"
+                app:fontName="@string/regular"
+                tools:text="120/92 mmHg" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:weightSum="2">
+
+            <com.cloud.paramedics.utils.CustomTextView
+                android:id="@+id/hint_echo_mode_text"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="0.8"
+                android:gravity="start"
+                android:text="Echo mode"
+                android:textColor="@color/text_color_grey"
+                android:textSize="@dimen/_10sdp"
+                app:fontName="@string/regular" />
+
+            <com.cloud.paramedics.utils.CustomTextView
+                android:id="@+id/tv_echo_mode"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1.2"
+                android:gravity="end"
+                android:text="Mode bell"
+                android:textColor="@color/colorAccent"
+                android:textSize="@dimen/_10sdp"
+                app:fontName="@string/regular" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+
+    <FrameLayout
+        android:id="@+id/frameLayout"
+        android:layout_width="match_parent"
+        android:layout_height="200dp"
+        android:layout_below="@id/viewLayout"
+        android:layout_marginTop="30dp">
+
+        <com.cloud.paramedics.iotdevices.stethoscope.GridView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+
+        <com.cloud.paramedics.iotdevices.stethoscope.AudioWaveView
+            android:id="@+id/wave_view"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+
+    </FrameLayout>
+
+    <LinearLayout
+        android:id="@+id/buttonLayout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/frameLayout"
+        android:layout_marginTop="@dimen/_10sdp"
+        android:orientation="horizontal"
+        android:weightSum="2">
+
+        <com.cloud.paramedics.utils.CustomButton
+            android:id="@+id/submit"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="@dimen/_5sdp"
+            android:layout_marginBottom="@dimen/_10sdp"
+            android:layout_weight="1"
+            android:background="@drawable/round_corner_yellow"
+            android:text="@string/confirm_small"
+            android:textAllCaps="false"
+            android:textColor="@color/colorBlack"
+            app:fontName="@string/regular" />
+
+        <com.cloud.paramedics.utils.CustomButton
+            android:id="@+id/btn_receive_data"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_5sdp"
+            android:layout_marginBottom="@dimen/_10sdp"
+            android:layout_weight="1"
+            android:background="@drawable/round_corner_gray"
+            android:text="@string/start_measure"
+            android:textAllCaps="false"
+            android:textColor="@color/colorBlack"
+            app:fontName="@string/regular" />
+
+    </LinearLayout>
+
+
+    <Button
+        android:id="@+id/btn_echo_mode"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/_20sdp"
+        android:layout_below="@id/buttonLayout"
+        android:layout_marginBottom="35dp"
+        android:background="@drawable/background_curved_blue_radius"
+        android:text="Switch mode"
+        android:textAllCaps="false"
+        android:textColor="@color/colorWhite"
+        android:textSize="@dimen/_8sdp" />
+
+    <Button
+        android:id="@+id/btn_firmware_update"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_above="@+id/btn_echo_mode"
+        android:background="@drawable/background_curved_blue_radius"
+        android:text="firmware_update"
+        android:textAllCaps="false"
+        android:textColor="@color/colorWhite"
+        android:textSize="@dimen/_8sdp"
+        android:visibility="gone" />
+
+
+</RelativeLayout>

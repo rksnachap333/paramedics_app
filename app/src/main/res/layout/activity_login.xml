@@ -1,0 +1,260 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/layoutBg"
+    android:orientation="vertical">
+
+    <ImageView
+        android:id="@+id/bottomLayout"
+        android:layout_width="match_parent"
+        android:layout_height="290dp"
+        android:layout_alignParentBottom="true"
+        android:background="@color/colorAccent" />
+
+    <ImageView
+        android:layout_width="80dp"
+        android:layout_height="310dp"
+        android:layout_alignParentBottom="true"
+        android:layout_marginStart="25dp"
+        android:layout_marginBottom="140dp"
+        android:background="@drawable/ic_dot_vertical" />
+
+    <LinearLayout
+        android:id="@+id/topLayout"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_above="@id/helpMail"
+        android:orientation="vertical">
+
+        <ImageView
+            android:layout_width="180dp"
+            android:layout_height="150dp"
+            android:layout_gravity="center"
+            android:layout_marginTop="55dp"
+            android:background="@drawable/ic_app_icon" />
+
+        <com.cloud.paramedics.utils.CustomTextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:layout_marginTop="10dp"
+            android:text="@string/welcome"
+            android:textColor="@color/textColorAccent"
+            android:textSize="54sp"
+            app:fontName="@string/bold" />
+
+        <com.cloud.paramedics.utils.CustomTextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:text="@string/your_anytime_health_companion"
+            android:textColor="@color/text_color_grey"
+            android:textSize="24sp"
+            app:fontName="@string/regular" />
+
+        <ImageView
+            android:layout_width="180dp"
+            android:layout_height="48dp"
+            android:layout_gravity="end"
+            android:layout_marginEnd="@dimen/_20sdp"
+            android:background="@drawable/ic_dot" />
+
+        <androidx.core.widget.NestedScrollView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+            <androidx.cardview.widget.CardView
+                android:id="@+id/loginLayout"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_marginStart="@dimen/_60sdp"
+                android:layout_marginTop="-10dp"
+                android:layout_marginEnd="@dimen/_60sdp"
+                app:cardCornerRadius="@dimen/_10sdp"
+                app:cardElevation="10dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/_25sdp"
+                    android:layout_marginTop="@dimen/_10sdp"
+                    android:layout_marginEnd="@dimen/_25sdp"
+                    android:orientation="vertical">
+
+                    <com.cloud.paramedics.utils.CustomTextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:text="@string/login"
+                        android:textColor="@color/text_color_black"
+                        android:textSize="24sp"
+                        app:fontName="@string/bold" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="45dp"
+                        android:orientation="horizontal">
+
+                        <com.cloud.paramedics.utils.CustomTextView
+                            android:id="@+id/hospitalName"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="10dp"
+                            android:textColor="@color/colorBlack"
+                            app:fontName="@string/bold"
+                            tools:text="@string/choose_hospital_underline" />
+
+                        <com.cloud.paramedics.utils.CustomTextView
+                            android:id="@+id/chooseTenant"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:layout_marginStart="10dp"
+                            android:layout_marginTop="6dp"
+                            android:text="@string/change"
+                            android:textColor="@color/textColorAccent"
+                            android:textSize="12sp"
+                            app:fontName="@string/regular" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:gravity="center"
+                        android:orientation="horizontal">
+
+                        <ImageView
+                            android:layout_width="26dp"
+                            android:layout_height="32dp"
+                            android:layout_marginEnd="@dimen/_10sdp"
+                            android:background="@drawable/ic_username" />
+
+                        <com.cloud.paramedics.utils.CustomEditText
+                            android:id="@+id/userName"
+                            android:layout_width="match_parent"
+                            android:layout_height="@dimen/_28sdp"
+                            android:backgroundTint="@color/hintTextColor"
+                            android:hint="@string/username"
+                            android:inputType="text"
+                            android:maxLength="50"
+                            android:maxLines="1"
+                            android:minLines="1"
+                            android:text=""
+                            android:textColorHint="@color/hintTextColor"
+                            android:textSize="@dimen/_8sdp"
+                            app:fontName="@string/regular" />
+
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/_10sdp"
+                        android:gravity="center"
+                        android:orientation="horizontal">
+
+                        <ImageView
+                            android:layout_width="26dp"
+                            android:layout_height="32dp"
+                            android:layout_marginEnd="@dimen/_10sdp"
+                            android:background="@drawable/ic_password" />
+
+                        <com.cloud.paramedics.utils.CustomEditText
+                            android:id="@+id/password"
+                            android:layout_width="match_parent"
+                            android:layout_height="@dimen/_28sdp"
+                            android:backgroundTint="@color/hintTextColor"
+                            android:hint="@string/password"
+                            android:inputType="textPassword"
+                            android:maxLength="25"
+                            android:maxLines="1"
+                            android:minLines="1"
+                            android:text=""
+                            android:textColorHint="@color/hintTextColor"
+                            android:textSize="@dimen/_8sdp"
+                            app:fontName="@string/regular" />
+
+                    </LinearLayout>
+
+                    <com.cloud.paramedics.utils.CustomTextView
+                        android:id="@+id/forgotPassword"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="end"
+                        android:paddingBottom="@dimen/_8sdp"
+                        android:text="@string/forgot_password"
+                        android:textColor="@color/colorGray"
+                        android:textSize="@dimen/_8sdp"
+                        app:fontName="@string/regular" />
+
+                    <com.cloud.paramedics.utils.CustomButton
+                        android:id="@+id/btLogin"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/round_corner_yellow"
+                        android:text="@string/login"
+                        android:textAllCaps="false"
+                        android:textColor="@color/colorBlack"
+                        android:textSize="@dimen/_10sdp"
+                        app:fontName="@string/bold" />
+
+                    <com.cloud.paramedics.utils.CustomTextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:layout_marginTop="20dp"
+                        android:text="@string/or"
+                        android:textColor="@color/colorGray"
+                        android:textSize="@dimen/_8sdp"
+                        app:fontName="@string/regular" />
+
+                    <com.cloud.paramedics.utils.CustomTextView
+                        android:id="@+id/loginWithOtp"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:layout_marginBottom="20dp"
+                        android:text="@string/login_with_otp_underline"
+                        android:textColor="@color/textColorAccent"
+                        android:textSize="@dimen/_8sdp"
+                        app:fontName="@string/regular" />
+
+                </LinearLayout>
+
+            </androidx.cardview.widget.CardView>
+
+        </androidx.core.widget.NestedScrollView>
+    </LinearLayout>
+
+    <com.cloud.paramedics.utils.CustomTextView
+        android:id="@+id/helpMail"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_above="@id/copyRight"
+        android:layout_centerInParent="true"
+        android:layout_gravity="center"
+        android:layout_marginTop="10dp"
+        android:layout_marginBottom="10dp"
+        android:text="@string/help_mail"
+        android:textColor="@color/colorWhite"
+        android:textSize="24sp"
+        app:fontName="@string/regular" />
+
+    <com.cloud.paramedics.utils.CustomTextView
+        android:id="@+id/copyRight"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        android:layout_centerInParent="true"
+        android:layout_gravity="center"
+        android:layout_marginBottom="30dp"
+        android:text="@string/_2020_axon_smart_health"
+        android:textColor="@color/colorWhite"
+        android:textSize="24sp"
+        app:fontName="@string/regular" />
+
+</RelativeLayout>

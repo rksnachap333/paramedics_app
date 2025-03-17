@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="colorPrimary">#FFFFFF</color>
+    <color name="colorPrimaryDark">#000000</color>
+    <color name="colorAccent">#3FA2DB</color>
+
+    <color name="colorBlack">#000000</color>
+    <color name="colorTitleBlack">#393939</color>
+    <color name="colorWhite">#FFFFFF</color>
+    <color name="textColorAccent">#3FA2DB</color>
+    <color name="layoutBg">#FFFFFF</color>
+    <color name="hintTextColor">#CCCCCC</color>
+    <color name="colorYellow">#F7D333</color>
+    <color name="colorGray">#898989</color>
+    <color name="colorLightGray">#E6E6E6</color>
+    <color name="colorDarkGray">#5E5E5E</color>
+    <color name="black_transparent">#50000000</color>
+    <color name="text_color_grey">#898989</color>
+    <color name="text_color_black">#333333</color>
+    <color name="line">#C4C4C4</color>
+
+    <color name="semi_transparent">#80000000</color>
+    <color name="color_statoastBG">#37ececec</color>
+
+    <color name="kprogresshud_default_color">#b1000000</color>
+    <color name="kprogresshud_grey_color">#449E9E9E</color>
+
+    <color name="status_schedule">#3FA2DB</color>
+    <color name="status_delayed">#FFA012</color>
+    <color name="status_cancelled">#F50C0C</color>
+    <color name="status_pending">#BE23CB</color>
+    <color name="status_completed">#17D513</color>
+    <color name="status_waiting">#FCC100</color>
+
+    <color name="GRAY">#ff808080</color>
+    <color name="common_a8_black">#A8000000</color>
+
+</resources>

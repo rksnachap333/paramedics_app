@@ -1,0 +1,151 @@
+<resources>
+    <string name="app_name">Cloud Connect Paramedics</string>
+
+    <!--Font name-->
+
+    <string name="regular">Poppins-Regular</string>
+    <string name="bold">Poppins-Bold</string>
+
+    <string name="login">Login</string>
+    <string name="username">Username</string>
+    <string name="password">Password</string>
+    <string name="forgot_password">Forgot Password ?</string>
+    <string name="or">OR</string>
+    <string name="login_with_otp_underline"><u>Login with OTP</u></string>
+    <string name="choose_hospital_underline"><u>Choose hospital</u></string>
+    <string name="login_with_otp">Login with OTP</string>
+    <string name="not_registered">Not Registered?</string>
+    <string name="new_registration">New Registration</string>
+    <string name="change">Change</string>
+
+    <string name="no_internet_connection">No internet connection</string>
+    <string name="enter_username">Enter username</string>
+    <string name="enter_password">Enter password</string>
+
+    <string name="search_hospital">Search Hospital</string>
+    <string name="data_not_found">Data not found</string>
+
+    <string name="otp_desc">Enter your registered mobile number and we’ll send you an OTP</string>
+    <string name="send_otp">SEND OTP</string>
+    <string name="otp_sent">OTP Sent</string>
+    <string name="otp_sent_desc">Enter OTP sent on your registered mobile number ending with *****</string>
+    <string name="patient_registration">Patient Registration</string>
+
+    <string name="enter_otp">Enter OTP</string>
+    <string name="enter_mobile_number">Enter mobile number</string>
+    <string name="enter_valid_mobile_number">Enter valid mobile number</string>
+    <string name="enter_valid_otp">Enter valid OTP</string>
+
+    <string name="continue_str">CONTINUE</string>
+    <string name="enter_new_password">Enter new password</string>
+    <string name="re_enter_password">Re-enter Password</string>
+    <string name="confirm">CONFIRM</string>
+    <string name="confirm_small">Confirm</string>
+    <string name="new_password">New Password</string>
+
+    <string name="password_length">Password must be at least 8 characters long</string>
+    <string name="password_regex">Password must contain at least 1 upper case, 1 lower case, 1 special character, and 1 number</string>
+    <string name="enter_re_enter_password">Enter Re-enter Password</string>
+    <string name="password_match">New password and re-enter password must be same</string>
+    <string name="appointments">Appointments</string>
+    <string name="search">Search</string>
+    <string name="all">All</string>
+    <string name="upcoming">Upcoming</string>
+    <string name="past">Past</string>
+    <string name="no_appointments_found">No appointments found</string>
+    <string name="scheduled">Scheduled</string>
+    <string name="completed">Completed</string>
+    <string name="upload_file"><u>Upload File</u></string>
+    <string name="start">Start</string>
+    <string name="upload_document"><u>Upload Document</u></string>
+    <string name="upload">Upload</string>
+    <string name="uploaded_file_name"><u>Uploaded file name</u></string>
+    <string name="enter_file_name">Enter file name</string>
+    <string name="enter_description">Enter Description</string>
+    <string name="cancel">Cancel</string>
+    <string name="submit">Submit</string>
+    <string name="welcome">WELCOME !</string>
+    <string name="your_anytime_health_companion">Your Anytime Health Companion</string>
+    <string name="_2020_axon_smart_health"><u>2020 LifeSync Smart Health</u></string>
+    <string name="help_mail"><u>help@lifesync.com</u></string>
+    <string name="view_prescription"><u>View Prescription</u></string>
+    <string name="devices">Devices</string>
+    <string name="logout">Logout</string>
+
+    <string name="stethoscope">Stethoscope</string>
+    <string name="temperature">Temperature</string>
+    <string name="bp">Blood Pressure</string>
+    <string name="height">Height</string>
+    <string name="weight">Weight</string>
+    <string name="blood_sugar">Blood Sugar</string>
+    <string name="blood_oxygen_saturation">Blood Oxygen Saturation</string>
+    <string name="ecg">ECG</string>
+    <string name="spirometer">Spirometer</string>
+    <string name="dermascope">Derma Scope</string>
+    <string name="autoscope">Auto Scope</string>
+    <string name="retake_reading">Retake Reading</string>
+    <string name="reading">Reading</string>
+
+    <string name="please_turn_on_bluetooth">Please turn on the phone bluetooth</string>
+    <string name="connecting">connecting</string>
+    <string name="connection_succeeded">connection succeeded</string>
+
+    <string name="body_temperature">body temperature:</string>
+    <string name="bold_str">bold:</string>
+    <string name="environment">environment:</string>
+    <string name="voltage">Voltage:</string>
+    <string name="start_measure">Start measuring</string>
+    <string name="end_measure">Stop</string>
+
+    <string name="test_blood_pressure">test blood pressure</string>
+    <string name="pressurization_data">Pressurization data:</string>
+    <string name="decompression_data">Decompression data:</string>
+    <string name="number_of_data_points">data points:</string>
+    <string name="measuring_time">Measuring time:</string>
+    <string name="systolic_blood_pressure">Systolic blood pressure:</string>
+    <string name="diastolic_pressure">Diastolic pressure:</string>
+    <string name="blood_pressure_record">blood pressure record</string>
+    <string name="heart_rate">heart rate:</string>
+
+    <string name="leak">There is an air leak, please check the air path and measure again</string>
+    <string name="ok">Ok</string>
+    <string name="measure_err">Measurement error, please start over</string>
+    <string name="blood_oxygen">blood oxygen:</string>
+
+    <string name="rr_max">RR max:</string>
+    <string name="rr_min">RR min:</string>
+    <string name="average_heart_rate">Average hr:</string>
+    <string name="hrv">Hrv:</string>
+    <string name="br">Br:</string>
+
+    <string name="select_factory">Please select a test strip manufacturer:</string>
+    <string name="select_test_code">Please select the test strip calibration code:</string>
+    <string name="blood_sugar_result_">Blood sugar result</string>
+    <string name="waiting_for_calibration">waiting for calibration</string>
+
+    <string name="manufacturer_bene_check">百捷（Bene Check）</string>
+    <string name="manufacturer_hmd">HMD生物医学（HMD BioMedical Inc.）</string>
+    <string name="manufacturer_yi_cheng">怡成（Yi Cheng）</string>
+    <string name="calibration_failed">Calibration failed</string>
+    <string name="wait_insert_strip">Waiting for the test strip to be inserted</string>
+    <string name="waiting_blood">waiting for the blood to drip</string>
+    <string name="wait_calculation">waiting for calculation results</string>
+    <string name="blood_sugar_test_over">Blood sugar test is over</string>
+
+    <string name="blood_sugar_result">Blood sugar result:</string>
+    <string name="test_strip_used">The test strip has been used</string>
+    <string name="test_strip_is_pulled">The test strip is pulled out, please insert the test strip</string>
+    <string name="blood_pressure">Blood Pressure</string>
+
+    <string-array name="ecg_gain">
+
+        <item>10mm/mv</item>
+        <item>20mm/mv</item>
+        <item>50mm/mv</item>
+    </string-array>
+
+    <string name="permission_tip" translatable="false">You have already denied permission access. Go to the Settings page to turn on permissions</string>
+    <string name="dialog_contact_title" translatable="false">Contact me:</string>
+    <string name="dialog_contact_message" translatable="false">765067602@qq.com\n\n❤ version: %s</string>
+    <string name="weighing_scale">Weighing scale</string>
+</resources>
