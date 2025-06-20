@@ -9,7 +9,14 @@ import androidx.recyclerview.widget.RecyclerView
 import com.cloud.paramedics.databinding.AdapterHospitalListBinding
 import com.mintti.visionsdk.ble.BleDevice
 
-
+/**
+ * RecyclerView Adapter for displaying BLE temperature devices in a dialog.
+ *
+ * @constructor Creates adapter tied to the provided BLE device list and dialog context.
+ * @param context Activity used for managing the dialog lifecycle.
+ * @param deviceList List of BleDevice instances to display.
+ * @param alertDialog Dialog to dismiss upon device selection.
+ */
 class MinttiBleDeviceAdapter(
     val context: Context,
     var deviceList: ArrayList<BleDevice>,

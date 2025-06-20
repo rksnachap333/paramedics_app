@@ -31,6 +31,12 @@ import com.mintti.visionsdk.ble.callback.IBgResultListener
 import com.mintti.visionsdk.ble.callback.IBleWriteResponse
 import com.mintti.visionsdk.ble.callback.IRawBgDataCallback
 
+/**
+ * Dialog for initiating and displaying blood glucose measurements via BLE devices.
+ *
+ * Manages BLE scan and connection using Mintti SDK, displays real-time readings,
+ * and passes the final glucose value back to the calling VideoCallActivity.
+ */
 object BloodGlucoseDialog : IBgResultListener, Handler.Callback, IBleWriteResponse,
     IRawBgDataCallback {
 

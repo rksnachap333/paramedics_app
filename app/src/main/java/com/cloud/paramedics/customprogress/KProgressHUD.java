@@ -17,6 +17,9 @@ import android.widget.TextView;
 
 import com.cloud.paramedics.R;
 
+/**
+ * KProgressHUD class class.
+ */
 public class KProgressHUD {
     public enum Style {
         SPIN_INDETERMINATE, PIE_DETERMINATE, ANNULAR_DETERMINATE, BAR_DETERMINATE

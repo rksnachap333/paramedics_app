@@ -12,6 +12,9 @@ import android.view.View;
 
 import androidx.annotation.NonNull;
 
+/**
+ * WaveSurfaceView class class.
+ */
 public class WaveSurfaceView extends SurfaceView implements Runnable, SurfaceHolder.Callback {
 
     private final static long sleepTimeMillis = 20L;

@@ -25,6 +25,9 @@ import java.util.concurrent.LinkedBlockingDeque;
 import java.util.concurrent.ThreadPoolExecutor;
 import java.util.concurrent.TimeUnit;
 
+/**
+ * AudioWaveView class class.
+ */
 public class AudioWaveView extends SurfaceView implements Callback ,Runnable{
     private short[] mWaveData;
     private final LinkedList<Short> pointList = new LinkedList<>();

@@ -3,6 +3,11 @@ package com.cloud.paramedics.utils
 import android.content.Context
 import com.cloud.paramedics.customprogress.KProgressHUD
 
+/**
+ * Wrapper for showing and dismissing a custom progress HUD dialog.
+ *
+ * Uses KProgressHUD library to render an indeterminate spinner dialog.
+ */
 object CustomProgressDialog {
 
     private var progressDialog: KProgressHUD? = null

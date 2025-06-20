@@ -59,7 +59,10 @@ import java.io.File
 import java.util.TreeMap
 import java.util.UUID
 
-
+/**
+ * MainActivity hosts the appointment list UI, handles search, filtering,
+ * pagination, permission checks, file uploads, and invokes video calls and spirometry tests.
+ */
 class MainActivity : AppCompatActivity(), AppointmentAdapter.CheckPermission, SpirometryCallback {
 
     private var endCallMap: HashMap<String, String> = HashMap()

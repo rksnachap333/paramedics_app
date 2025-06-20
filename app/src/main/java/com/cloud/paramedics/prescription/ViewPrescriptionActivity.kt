@@ -13,7 +13,11 @@ import retrofit2.Call
 import retrofit2.Callback
 import retrofit2.Response
 
-
+/**
+ * Activity to preview and display a patient's prescription PDF for a given appointment.
+ *
+ * Fetches prescription URL from API and uses ViewDocument utility to render the PDF.
+ */
 class ViewPrescriptionActivity : AppCompatActivity() {
     private lateinit var binding: ActivityViewPrescriptionBinding
     private var doctorName = ""

@@ -4,6 +4,14 @@ import android.content.Context
 import android.view.MotionEvent
 import android.view.View
 
+/**
+ * Touch listener that enables dragging of a view within its parent bounds.
+ *
+ * Supports start/end drag callbacks via OnDragActionListener.
+ *
+ * @constructor Initializes listener for moving the given view within the specified parent.
+ * @param context The Context the view is running in.
+ */
 class OnDragTouchListener(private val context: Context) : View.OnTouchListener {
 
     interface OnDragActionListener {

@@ -1,0 +1,63 @@
+Paramedics App Architecture Overview
+
+1. App Overview
+   The Paramedics Android application is a single-APK, feature-modular app that:
+   • Authenticates paramedics & manages sessions
+   • Displays and updates patient appointments & vitals
+   • Streams real-time video calls (via Vonage/OpenTok)
+   • Integrates with a variety of IoT health devices (BLE weight scale, temperature, BP, stethoscope, spo2, microscope)
+   • Uses Retrofit/Gson for REST APIs and MVVM-style data classes as simple DTOs
+
+2. Package Structure
+   com.cloud.paramedics.login          ← Login flows & OTP screens
+   com.cloud.paramedics.main           ← MainActivity, appointment adapters & responses
+   com.cloud.paramedics.forgotpassword ← Forgot-password UI & response models
+   com.cloud.paramedics.prescription   ← Prescription preview flows
+   com.cloud.paramedics.splash         ← Launch-splash screen
+   com.cloud.paramedics.devices        ← "Device" list UI (picker)
+   com.cloud.paramedics.video          ← Video-call screen & helpers
+   com.cloud.paramedics.webservice     ← RetrofitClient + ApiInterface
+   com.cloud.paramedics.utils          ← App-wide helpers (toasts, constants, time formatting)
+   com.cloud.paramedics.customprogress ← KProgressHUD + loading/spinner widgets
+   com.cloud.paramedics.iotdevices     ← Feature subpackages for each health device
+
+3. Networking Layer (webservice)
+   • RetrofitClient: singleton Retrofit.Builder configured with base URL, OkHttp interceptors for logging and auth, 60s timeouts
+   • ApiInterface: one-method-per-endpoint annotated with @GET/@POST/@Multipart, returns Call<…> of typed response DTOs
+
+4. Data Models
+   • Immutable Kotlin data classes annotated with @SerializedName
+   • BaseResponse for generic status, plus feature-specific responses (appointments, login, vitals, etc.)
+
+5. UI Layer
+   • Activities/Fragments: SplashFragment, LoginActivity, MainActivity, VideoCallActivity, MicroscopeActivity, DermaScopeFragment, etc.
+   • RecyclerView Adapters: lists of appointments, BLE devices, camera previews, etc.
+   • Custom Dialogs & Bottom Sheets: BLE scanning, WeightDeviceListDialog, TemperatureDialog, BloodPressureDialog, EffectListDialog, MultiCameraDialog
+
+6. IoT Device Modules (iotdevices/...)
+   • Each device (weightscale, temperature, bp, stethoscope, spo2, microscope) in its own subpackage
+   • Dialogs or Fragments to scan/connect via BLE or UVC SDK
+   • Listener interfaces (IWeightScaleListener, IBpResultListener) to stream measurement events to VideoCallActivity
+
+7. Video & Camera Integration
+   • Vonage/OpenTok for remote video calls
+   • Custom BaseVideoCapturer implementations (CustomVideoCapturerrr, CustomVideoCapturer, BitmapVideoCapturer) wrap View or USB UVC streams into WebRTC frames
+   • MicroscopeDialog, DermaScopeFragment, AutoScopeFragment, MultiCameraDialog integrate third-party camera SDKs
+
+8. Utilities (utils)
+   • AppUtils, Constants, TimeUtils for formatting and common helpers
+   • Custom views: CustomButton, CustomEditText, RipplePulseLayout, etc.
+
+9. Progress & Loading (customprogress)
+   • KProgressHUD: customizable progress HUD with indeterminate/determinate spinners, labels, colors
+
+10. Data Flow Example
+   1. User logs in → RetrofitClient.callLoginApi() → LoginResponse → navigate to MainActivity
+   2. MainActivity loads appointments → callAppointmentListApi() → update RecyclerView
+   3. Video call → callVideoCallApi() + OpenTok session → VideoCallActivity
+   4. Measure vital → open device dialog → BLE connection → stream data → callUpdateVitalApi()
+
+11. Extensibility
+   • To add new device: create new iotdevices/<device> module with Dialog/Fragment + listener + adapter
+   • To add new API: extend ApiInterface and add response DTO
+   • Consistent KDoc yields a complete Dokka reference 

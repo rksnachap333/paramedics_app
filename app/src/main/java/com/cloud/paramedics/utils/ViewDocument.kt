@@ -19,7 +19,11 @@ import java.net.HttpURLConnection
 import java.net.URL
 import javax.net.ssl.HttpsURLConnection
 
-
+/**
+ * Provides a dialog to preview PDF documents fetched from a URL.
+ *
+ * Use loadPdf(context, pdfLink) to display the PDF in a custom-styled AlertDialog.
+ */
 object ViewDocument {
     private lateinit var pdfView: PDFView
     fun loadPdf(context: AppCompatActivity, pdfLink: String) {

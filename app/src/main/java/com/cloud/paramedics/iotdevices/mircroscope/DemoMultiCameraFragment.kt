@@ -19,7 +19,11 @@ import com.jiangdg.ausbc.camera.CameraUVC
 import com.jiangdg.ausbc.camera.bean.CameraRequest
 import com.jiangdg.ausbc.utils.ToastUtils
 
-/** Multi-road camera demo
+/**
+ * Fragment demonstrating multi-camera preview for microscope devices.
+ *
+ * Hosts multiple UVC camera streams in a grid layout, handling camera attach/detach events,
+ * and supports image capture and video recording for each camera.
  *
  * @author Created by jiangdg on 2022/7/20
  */

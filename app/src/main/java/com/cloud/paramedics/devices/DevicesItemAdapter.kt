@@ -8,9 +8,21 @@ import androidx.recyclerview.widget.RecyclerView
 import com.cloud.paramedics.databinding.AdapterDeviceItemBinding
 import com.cloud.paramedics.video.VideoCallActivity
 
+/**
+ * RecyclerView Adapter for presenting a list of medical devices.
+ *
+ * @constructor Initializes the adapter with the provided context and device list.
+ * @param context Activity context used to inflate item views and handle clicks.
+ * @param deviceList Mutable list of DevicesListModel entries to display.
+ */
 class DevicesItemAdapter(val context: Context, var deviceList: ArrayList<DevicesListModel>) :
     RecyclerView.Adapter<DevicesItemAdapter.ViewHolder>() {
 
+    /**
+     * ViewHolder for device items, binding each item's views.
+     *
+     * @property binding AdapterDeviceItemBinding instance for accessing item views.
+     */
     class ViewHolder(var binding: AdapterDeviceItemBinding) :
         RecyclerView.ViewHolder(binding.root)
 

@@ -11,6 +11,12 @@ import com.cloud.paramedics.databinding.AdapterAppointmentBinding
 import com.cloud.paramedics.utils.Constants
 import com.cloud.paramedics.utils.SessionHandler
 
+/**
+ * Adapter for displaying a list of patient appointments in a RecyclerView.
+ *
+ * @property context The Activity context used to inflate views and access resources.
+ * @property checkPermission A callback interface to handle permission checks before initiating an appointment.
+ */
 class AppointmentAdapter(
     val context: Activity,
     val checkPermission: CheckPermission

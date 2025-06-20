@@ -15,6 +15,9 @@ import android.util.AttributeSet;
 import androidx.appcompat.widget.AppCompatImageView;
 
 
+/**
+ * RoundedImageView class class.
+ */
 public class RoundedImageView extends AppCompatImageView {
 
     public RoundedImageView(Context context) {

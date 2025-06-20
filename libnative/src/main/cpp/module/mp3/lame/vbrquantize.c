@@ -33,6 +33,8 @@
 #include "util.h"
 #include "vbrquantize.h"
 #include "quantize_pvt.h"
+#include <string.h>
+#include <stdlib.h>
 
 
 

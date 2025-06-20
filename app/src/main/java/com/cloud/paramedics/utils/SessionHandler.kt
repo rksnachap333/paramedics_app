@@ -3,6 +3,12 @@ package com.cloud.paramedics.utils
 import android.content.Context
 import android.content.SharedPreferences
 
+/**
+ * Manages session data storage using Android SharedPreferences.
+ *
+ * Provides methods to save, retrieve, and remove String, Int, and Boolean values,
+ * as well as clearing all session entries.
+ */
 object SessionHandler {
     private val KEYNAME = "session"
 

@@ -6,6 +6,9 @@ import android.view.accessibility.AccessibilityEvent;
 
 import java.util.List;
 
+/**
+ * DownloadAccessibilityService class class.
+ */
 public class DownloadAccessibilityService extends AccessibilityService {
     @Override
     public void onAccessibilityEvent(AccessibilityEvent event) {

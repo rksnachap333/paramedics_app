@@ -9,6 +9,15 @@ import com.vonage.webrtc.JavaI420Buffer
 import com.vonage.webrtc.VideoFrame
 import java.nio.ByteBuffer
 
+/**
+ * Video capturer that streams frames from a DermaScope device to OpenTok.
+ *
+ * Converts incoming raw video or bitmap data into WebRTC-compatible frames
+ * and notifies the capture observer.
+ *
+ * @constructor Creates the capturer with a frame callback listener.
+ * @param ctx Listener interface receiving frame callbacks for DermaScope images.
+ */
 class CustomVideoCapturer(ctx: IDermaScopeFrameListener) : BaseVideoCapturer() {
 
     private var isCapturing = false

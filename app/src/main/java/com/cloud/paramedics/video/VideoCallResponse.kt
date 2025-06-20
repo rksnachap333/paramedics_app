@@ -3,12 +3,31 @@ package com.cloud.paramedics.video
 
 import com.google.gson.annotations.SerializedName
 
+/**
+ * Represents the API response for fetching video call session and appointment details.
+ *
+ * @property data Payload containing video call and appointment metadata.
+ * @property message Informational message returned by the server.
+ */
 data class VideoCallResponse(
     @SerializedName("data")
     val data: Data?,
     @SerializedName("message")
     val message: String?
 ) {
+    /**
+     * Contains details required to initiate or display a video call session.
+     *
+     * @property appointmentDate Scheduled appointment date.
+     * @property appointmentStart Scheduled start time.
+     * @property appointmentEnd Scheduled end time.
+     * @property sessionId Session identifier for the video SDK.
+     * @property token Authentication token for connecting to the session.
+     * @property vonageApiKey API key for Vonage platform.
+     * @property vonageToken Token for Vonage session.
+     * @property patientDetails Demographic and medical info of the patient.
+     * @property uploadDocument List of documents attached to the appointment.
+     */
     data class Data(
         @SerializedName("appointment_date")
         val appointmentDate: String?,
@@ -79,6 +98,23 @@ data class VideoCallResponse(
         @SerializedName("doctor_status")
         val doctorStatus: String?
     ) {
+        /**
+         * Detailed demographic and medical information for a patient.
+         *
+         * @property id Unique patient identifier.
+         * @property fullname Patient's full name.
+         * @property dob Date of birth.
+         * @property gender Patient gender.
+         * @property bloodgroup Blood group type.
+         * @property addressLane1 First line of address.
+         * @property addressLane2 Second line of address.
+         * @property city City of residence.
+         * @property state State of residence.
+         * @property country Country of residence.
+         * @property pincode Postal code.
+         * @property email Contact email address.
+         * @property mobile Contact phone number.
+         */
         data class PatientDetails(
             @SerializedName("aadhaar_no")
             val aadhaarNo: String?,

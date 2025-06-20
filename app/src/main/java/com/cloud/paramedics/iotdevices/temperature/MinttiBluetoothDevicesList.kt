@@ -21,6 +21,12 @@ import com.mintti.visionsdk.ble.callback.IBleConnectionListener
 
 import com.mintti.visionsdk.ble.callback.IBleScanCallback
 
+/**
+ * Singleton object for scanning and connecting to Mintti BLE temperature devices.
+ *
+ * Provides methods to display a device list dialog, start/stop BLE scans,
+ * and handle connection events via IBleConnectionListener.
+ */
 object MinttiBluetoothDevicesList : IBleConnectionListener {
 
     private val deviceList: ArrayList<BleDevice> = ArrayList()

@@ -6,6 +6,11 @@ import android.os.Looper
 import com.opentok.android.BaseVideoCapturer
 import java.nio.ByteBuffer
 
+/**
+ * Video capturer that provides frames from a Bitmap source for OpenTok streaming.
+ *
+ * Converts bitmap images into YUV420P byte arrays and streams them at a specified frame rate.
+ */
 class BitmapVideoCapturer : BaseVideoCapturer() {
 
     private var isCapturing = false

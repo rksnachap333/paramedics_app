@@ -8,10 +8,10 @@ import com.cloud.paramedics.databinding.DialogMultiCamerasBinding
 import com.cloud.paramedics.iotdevices.mircroscope.DemoMultiCameraFragment
 import com.jiangdg.ausbc.base.BaseBottomDialog
 
-
-/** Multi Camera Dialog
+/**
+ * Bottom sheet dialog for displaying multiple microscope camera streams.
  *
- * @author Created by jiangdg on 2022/7/23
+ * Uses DemoMultiCameraFragment to host previews for each connected microscope camera.
  */
 class MultiCameraDialog : BaseBottomDialog() {
     private lateinit var mViewBinding: DialogMultiCamerasBinding

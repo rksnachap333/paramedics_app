@@ -26,7 +26,7 @@
 # include <config.h>
 #endif
 
-#include <android/legacy_stdlib_inlines.h>
+//#include <android/legacy_stdlib_inlines.h>
 #include "lame.h"
 #include "machine.h"
 #include "encoder.h"
@@ -35,7 +35,8 @@
 #include "VbrTag.h"
 #include "lame_global_flags.h"
 #include "tables.h"
-
+#include <stdlib.h>
+#include <string.h>
 #ifdef __sun__
 /* woraround for SunOS 4.x, it has SEEK_* defined here */
 #include <unistd.h>

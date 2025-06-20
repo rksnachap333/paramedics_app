@@ -1,5 +1,9 @@
 package com.cloud.paramedics.utils
 
+/**
+ * Holds application-wide constant values for session keys, API parameters,
+ * activity extras, and device/vital type identifiers.
+ */
 object Constants {
     //Session Keys
     const val IS_INTRO_SEEN = "intro"

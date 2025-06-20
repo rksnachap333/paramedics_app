@@ -7,6 +7,9 @@ import android.widget.ImageView;
 
 import com.cloud.paramedics.R;
 
+/**
+ * SpinView class class.
+ */
 public class SpinView extends ImageView implements Indeterminate {
 
     private float mRotateDegrees;

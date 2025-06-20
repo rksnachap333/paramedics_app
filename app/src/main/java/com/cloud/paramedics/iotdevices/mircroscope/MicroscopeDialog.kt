@@ -5,7 +5,15 @@ import com.cloud.paramedics.video.VideoCallActivity
 import com.jiangdg.ausbc.base.CameraFragment
 import com.opentok.android.Session
 
-
+/**
+ * Utility object for launching microscope camera fragments in a video call context.
+ *
+ * Provides methods to open the DermaScopeFragment for detailed microscopy view
+ * or the AutoScopeFragment for auto-focusing camera mode within the remote video container.
+ *
+ * @method openMicroscope Replaces the remote video container with DermaScopeFragment for microscopy.
+ * @method openAutoScope Replaces the remote video container with AutoScopeFragment for auto-focus mode.
+ */
 object MicroscopeDialog {
 
     private lateinit var fragment: DermaScopeFragment

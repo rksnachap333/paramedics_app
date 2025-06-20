@@ -9,6 +9,9 @@ import android.view.View;
 import com.cloud.paramedics.R;
 
 
+/**
+ * WaveView class class.
+ */
 public class WaveView extends View {
 
     protected DrawWave mDrawWave;

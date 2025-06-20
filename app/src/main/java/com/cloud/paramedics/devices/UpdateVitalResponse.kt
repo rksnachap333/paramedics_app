@@ -3,12 +3,27 @@ package com.cloud.paramedics.devices
 
 import com.google.gson.annotations.SerializedName
 
+/**
+ * Data class representing the response after updating vital records.
+ *
+ * @property data Container for appointment details and vital update information.
+ * @property message Server response message or status.
+ */
 data class UpdateVitalResponse(
     @SerializedName("data")
     val `data`: Data = Data(),
     @SerializedName("message")
     val message: String = ""
 ) {
+    /**
+     * Container holding appointment metadata and list of vital measurements.
+     *
+     * @property appointmentDate Scheduled appointment date.
+     * @property appointmentStart Appointment start time.
+     * @property appointmentEnd Appointment end time.
+     * @property appointmentStatus Current status of the appointment.
+     * @property vitals List of vital measurement records associated with the appointment.
+     */
     data class Data(
         @SerializedName("appointment_date")
         val appointmentDate: String = "",
@@ -75,6 +90,9 @@ data class UpdateVitalResponse(
         @SerializedName("vonage_token")
         val vonageToken: String = ""
     ) {
+        /**
+         * Represents a single vital measurement record for various body parameters.
+         */
         data class Vital(
             @SerializedName("blood_glucose")
             val bloodGlucose: String = "",

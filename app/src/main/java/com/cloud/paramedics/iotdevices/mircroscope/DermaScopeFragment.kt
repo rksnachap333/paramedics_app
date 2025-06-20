@@ -68,7 +68,16 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import java.util.*
 
-
+/**
+ * Fragment for high-detail microscopy view integrated within a video call.
+ *
+ * Hosts DermaScope device video feed and provides UI for capture, recording,
+ * effect application, and more.
+ *
+ * @param context Listener to receive frame callbacks for DermaScope images.
+ * @param remoteVideo Container FrameLayout for rendering incoming video.
+ * @param mSession Optional OpenTok Session for remote video streaming.
+ */
 class DermaScopeFragment(
     val context: IDermaScopeFrameListener,
     val remoteVideo: FrameLayout,

@@ -11,6 +11,9 @@ import android.view.View;
 
 import com.cloud.paramedics.R;
 
+/**
+ * EcgBackgroundView class class.
+ */
 public class EcgBackgroundView extends View {
 
     /**

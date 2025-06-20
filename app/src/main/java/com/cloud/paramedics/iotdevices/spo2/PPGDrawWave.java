@@ -7,6 +7,9 @@ import java.util.ArrayList;
 import java.util.List;
 
 
+/**
+ * PPGDrawWave class class.
+ */
 public class PPGDrawWave extends DrawWave<Integer> {
 
     private final static int waveColor = 0xffff0000;

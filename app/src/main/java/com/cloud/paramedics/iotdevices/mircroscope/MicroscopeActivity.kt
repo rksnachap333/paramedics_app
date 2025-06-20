@@ -11,7 +11,11 @@ import com.gyf.immersionbar.ImmersionBar
 import com.jiangdg.ausbc.utils.ToastUtils
 import com.jiangdg.ausbc.utils.Utils
 
-
+/**
+ * Activity hosting the microscope camera interface.
+ *
+ * Manages camera permissions, wake lock, and fragment transitions for different microscope modes.
+ */
 class MicroscopeActivity : AppCompatActivity() {
     private var mWakeLock: PowerManager.WakeLock? = null
     private var immersionBar: ImmersionBar? = null

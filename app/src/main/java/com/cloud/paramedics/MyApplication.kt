@@ -6,6 +6,10 @@ import com.cloud.paramedics.utils.SessionHandler
 import com.jiangdg.ausbc.base.BaseApplication
 import com.kl.minttisdk.ble.BleManager
 
+/**
+ * Custom Application subclass that initializes BLE managers, session settings,
+ * and persistent storage on app start.
+ */
 class MyApplication : BaseApplication() {
     companion object {
 

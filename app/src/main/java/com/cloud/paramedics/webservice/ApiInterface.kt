@@ -25,47 +25,110 @@ import retrofit2.http.Part
 import retrofit2.http.Path
 import retrofit2.http.Query
 
+/**
+ * Interface defining all web service API endpoints for the Paramedics app.
+ *
+ * Each method corresponds to a REST endpoint and returns a Retrofit [Call] with the appropriate response type.
+ */
 interface ApiInterface {
 
+    /**
+     * Retrieves the list of hospitals (tenants).
+     *
+     * GET /api/tenant/tenant-list
+     * @return [Call]<[HospitalListResponse]> containing the list of hospitals.
+     */
     @GET("api/tenant/tenant-list")
     fun callHospitalListApi(): Call<HospitalListResponse>
 
+    /**
+     * Performs user login with provided credentials.
+     *
+     * POST /api/auth/login
+     * @param haspMap Map of form fields for login (e.g., email, password).
+     * @return [Call]<[LoginResponse]> with authentication tokens and user details.
+     */
     @FormUrlEncoded
     @POST("api/auth/login")
     fun callLoginApi(
         @FieldMap haspMap: HashMap<String, String>
     ): Call<LoginResponse>
 
+    /**
+     * Requests an OTP for login.
+     *
+     * POST /api/auth/loginOtpGenerate
+     * @param haspMap Map of form fields required for OTP generation.
+     * @return [Call]<[LoginOtpGenerateResponse]> containing the OTP dispatch details.
+     */
     @FormUrlEncoded
     @POST("api/auth/loginOtpGenerate")
     fun callLoginOTPApi(
         @FieldMap haspMap: HashMap<String, String>
     ): Call<LoginOtpGenerateResponse>
 
+    /**
+     * Submits the user-entered OTP for login verification.
+     *
+     * POST /api/auth/logincheckOtp
+     * @param haspMap Map of form fields including OTP and user identifier.
+     * @return [Call]<[LoginResponse]> with login status and tokens.
+     */
     @FormUrlEncoded
     @POST("api/auth/logincheckOtp")
     fun callOTPSubmitApi(
         @FieldMap haspMap: HashMap<String, String>
     ): Call<LoginResponse>
 
+    /**
+     * Requests OTP for password recovery.
+     *
+     * POST /api/auth/forgetPasswordOtpGenerate
+     * @param haspMap Map of form fields required to generate recovery OTP.
+     * @return [Call]<[LoginOtpGenerateResponse]> containing the OTP dispatch details.
+     */
     @FormUrlEncoded
     @POST("api/auth/forgetPasswordOtpGenerate")
     fun callForgotPasswordOTPApi(
         @FieldMap haspMap: HashMap<String, String>
     ): Call<LoginOtpGenerateResponse>
 
+    /**
+     * Verifies the recovery OTP submitted by the user.
+     *
+     * POST /api/auth/forgetPasswordCheckOtp
+     * @param haspMap Map of form fields including OTP and user identifier.
+     * @return [Call]<[ForgotPasswordResponse]> with verification status.
+     */
     @FormUrlEncoded
     @POST("api/auth/forgetPasswordCheckOtp")
     fun callForgotPasswordOTPSubmitApi(
         @FieldMap haspMap: HashMap<String, String>
     ): Call<ForgotPasswordResponse>
 
+    /**
+     * Updates the user password after OTP verification.
+     *
+     * POST /api/auth/updatePassword
+     * @param haspMap Map of form fields including new password and user identifier.
+     * @return [Call]<[LoginOtpGenerateResponse]> indicating update result.
+     */
     @FormUrlEncoded
     @POST("api/auth/updatePassword")
     fun callUpdatePasswordApi(
         @FieldMap haspMap: HashMap<String, String>
     ): Call<LoginOtpGenerateResponse>
 
+    /**
+     * Retrieves the appointment list for a specific user.
+     *
+     * GET /api/appointment/appointment-list/{id}
+     * @param id User or appointment ID.
+     * @param type View type filter.
+     * @param page Pagination page number.
+     * @param limit Number of items per page.
+     * @return [Call]<[AppointmentListResponse]> with paginated appointments.
+     */
     @GET("/api/appointment/appointment-list/{id}")
     fun callAppointmentListApi(
         @Path("id") id: String,

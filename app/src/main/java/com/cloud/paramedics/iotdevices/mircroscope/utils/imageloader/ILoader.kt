@@ -5,9 +5,12 @@ import android.graphics.drawable.Drawable
 import com.bumptech.glide.load.resource.bitmap.BitmapTransformation
 
 /**
- * Image loader
+ * Generic interface for loading images into a specific view type.
  *
- * @param T image view
+ * Provides methods to load images from URLs or resources and apply various transformations
+ * such as placeholders, rounding, and circular cropping.
+ *
+ * @param T The type of view the loader targets (e.g., ImageView).
  * @author Created by jiangdg on 2022/3/16
  */
 interface ILoader<T> {

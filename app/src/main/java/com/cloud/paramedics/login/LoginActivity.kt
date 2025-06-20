@@ -20,7 +20,15 @@ import retrofit2.Call
 import retrofit2.Callback
 import retrofit2.Response
 
-
+/**
+ * Activity that handles user authentication via username and password.
+ * 
+ * Collects user credentials, invokes the login API, stores session data,
+ * and navigates to the main dashboard upon successful login.
+ * 
+ * @property binding View binding for login layout elements.
+ * @property domainName Domain identifier used for tenant-based authentication.
+ */
 class LoginActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityLoginBinding
@@ -69,6 +77,9 @@ class LoginActivity : AppCompatActivity() {
                     )
                 }
             }
+
+//            startActivity(Intent(this@LoginActivity, MainActivity::class.java))
+//            finish()
         }
 
         binding.chooseTenant.setOnClickListener {

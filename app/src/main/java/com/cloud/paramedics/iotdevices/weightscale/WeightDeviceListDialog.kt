@@ -33,6 +33,11 @@ import com.cloud.paramedics.databinding.DialogWeightBinding
 import com.cloud.paramedics.video.VideoCallActivity
 import java.util.UUID
 
+/**
+ * Dialog utility for displaying and connecting to Bluetooth weight scale devices.
+ *
+ * Provides methods to scan for paired/discovered devices, show selection UI, and manage GATT connection.
+ */
 object WeightDeviceListDialog {
 
     lateinit var alertDialog: AlertDialog

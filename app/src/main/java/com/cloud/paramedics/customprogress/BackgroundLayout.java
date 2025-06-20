@@ -10,6 +10,9 @@ import android.widget.LinearLayout;
 import com.cloud.paramedics.R;
 
 
+/**
+ * BackgroundLayout class class.
+ */
 public class BackgroundLayout extends LinearLayout {
 
     private float mCornerRadius;

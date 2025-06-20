@@ -15,6 +15,11 @@ import retrofit2.Call
 import retrofit2.Callback
 import retrofit2.Response
 
+/**
+ * Activity that displays and filters a list of hospitals for user selection.
+ *
+ * Fetches hospital list from the API, handles search input, and updates RecyclerView adapter.
+ */
 class HospitalActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityHospitalListBinding

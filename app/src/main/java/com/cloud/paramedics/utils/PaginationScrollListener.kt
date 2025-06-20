@@ -3,6 +3,12 @@ package com.cloud.paramedics.utils
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 
+/**
+ * RecyclerView.OnScrollListener that triggers loading more items
+ * when the user scrolls near the bottom of a list.
+ *
+ * @property layoutManager LinearLayoutManager used to detect scroll position.
+ */
 abstract class PaginationScrollListener(var layoutManager: LinearLayoutManager) : RecyclerView.OnScrollListener() {
 
     abstract fun isLastPage(): Boolean

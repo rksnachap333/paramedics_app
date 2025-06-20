@@ -3,14 +3,24 @@ package com.cloud.connect.forgotpassword
 
 import com.google.gson.annotations.SerializedName
 
+/**
+ * Response model for the forgot password API, including verification status and user data.
+ *
+ * @property data Contains user profile details retrieved during OTP verification.
+ * @property message Informational message returned by the server.
+ * @property status Flag indicating success or failure of the OTP verification step.
+ */
 data class ForgotPasswordResponse(
     @SerializedName("data")
-    val `data`: Data = Data(),
+    val data: Data = Data(),
     @SerializedName("message")
     val message: String = "",
     @SerializedName("status")
     val status: Boolean = false
 ) {
+    /**
+     * Holds detailed user profile information used to identify the account for password reset.
+     */
     data class Data(
         @SerializedName("aadhaar_no")
         val aadhaarNo: String = "",

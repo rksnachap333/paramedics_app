@@ -20,6 +20,15 @@ import com.jiangdg.ausbc.base.BaseDialog
 import com.jiangdg.ausbc.render.effect.bean.CameraEffect
 import com.jiangdg.ausbc.utils.Utils
 
+/**
+ * Bottom sheet dialog for selecting and applying camera effects in microscope mode.
+ *
+ * Presents tabs for filters and animations and displays a horizontal list of available effects.
+ * Notifies the user-selected effect via a click listener.
+ *
+ * @constructor Initializes the dialog with the provided Activity context.
+ * @param activity The Activity context used to display the dialog.
+ */
 @SuppressLint("NotifyDataSetChanged")
 class EffectListDialog(activity: Activity) : BaseDialog(activity, portraitWidthRatio = 1f),
     View.OnClickListener {

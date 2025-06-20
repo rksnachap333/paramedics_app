@@ -25,11 +25,14 @@ import com.bumptech.glide.request.RequestOptions
 import com.bumptech.glide.request.target.Target
 import java.lang.IllegalArgumentException
 
-/**GlideImageLoader by glide
+/**
+ * Glide-based image loader implementation for rendering images into [ImageView]s.
  *
- * @param target imageview owner
+ * Supports placeholders, various transformations (center-crop, rounded corners, circle),
+ * and WebP decoding on multiple host types.
  *
- * @author Created by jiangdg on 2022/3/16
+ * @param T Type of the target used to initialize the Glide RequestManager
+ *          (e.g., Fragment, FragmentActivity, Activity, Context, or View).
  */
 class GlideLoader<T>(target: T) : ILoader<ImageView> {
     private var mRequestManager: RequestManager? = null

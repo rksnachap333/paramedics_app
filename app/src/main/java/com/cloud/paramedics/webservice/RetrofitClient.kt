@@ -9,6 +9,17 @@ import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
 import java.util.concurrent.TimeUnit
 
+/**
+ * Singleton object that configures and provides a Retrofit client instance.
+ *
+ * Sets up HTTP interceptors for logging, authentication headers, and session domain management,
+ * along with connection, read, and write timeout settings.
+ *
+ * Usage:
+ * ```kotlin
+ * val api = RetrofitClient.getApiClient()
+ * ```
+ */
 object RetrofitClient {
 
     private fun getRetrofitInstance(): Retrofit {

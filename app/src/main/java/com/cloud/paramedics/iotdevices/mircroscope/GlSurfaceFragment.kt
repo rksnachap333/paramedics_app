@@ -19,6 +19,9 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 /**
+ * Fragment displaying an OpenGL surface for microscope camera preview and processing.
+ *
+ * Handles creation of Frame Buffer Objects (FBO), texture rendering, and camera preview management.
  *
  * @author Created by jiangdg on 2022/2/24
  */

@@ -9,7 +9,16 @@ import com.cloud.paramedics.iotdevices.mircroscope.utils.imageloader.GlideLoader
 import com.cloud.paramedics.iotdevices.mircroscope.utils.imageloader.ILoader
 
 /**
- * Image loaders
+ * Factory object for creating Glide-based image loader instances.
+ *
+ * Provides convenient overloads to obtain an [ILoader] for an ImageView tied to
+ * a Fragment, Activity, Context, or View.
+ *
+ * Example usage:
+ * ```kotlin
+ * val loader = ImageLoaders.of(fragment)
+ * loader.load(imageView, imageUrl, placeholderRes)
+ * ```
  *
  * @author Created by jiangdg on 2022/3/16
  */

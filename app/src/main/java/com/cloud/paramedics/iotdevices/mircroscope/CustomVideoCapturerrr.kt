@@ -8,6 +8,13 @@ import com.opentok.android.BaseVideoCapturer
 import com.vonage.webrtc.VideoFrame
 import java.nio.ByteBuffer
 
+/**
+ * Video capturer that captures an Android View's rendered content and streams it via OpenTok.
+ *
+ * Continuously draws the view into a bitmap buffer and constructs VideoFrame instances for sending.
+ *
+ * @param view The View whose pixels are captured and transmitted as video frames.
+ */
 class CustomVideoCapturerrr(private val view: View) : BaseVideoCapturer() {
 
     private var isCapturing = false
@@ -85,7 +92,13 @@ class CustomVideoCapturerrr(private val view: View) : BaseVideoCapturer() {
        // provideFrame(videoFrame, null)
     }
 
-    // ✅ Custom Buffer class to hold pixel data
+    /**
+     * Buffer wrapper converting ARGB ByteBuffer data into I420 format for VideoFrame consumption.
+     *
+     * @property buffer Underlying ByteBuffer with ARGB pixel data.
+     * @property width Frame width in pixels.
+     * @property height Frame height in pixels.
+     */
     class CustomBuffer(
         private val buffer: ByteBuffer,
         private val width: Int,
@@ -158,6 +171,15 @@ class CustomVideoCapturerrr(private val view: View) : BaseVideoCapturer() {
         }
     }
 
+    /**
+     * I420Buffer implementation holding separate Y, U, and V plane buffers.
+     *
+     * @property width Frame width in pixels.
+     * @property height Frame height in pixels.
+     * @property yBuffer ByteBuffer for luma plane.
+     * @property uBuffer ByteBuffer for chroma U plane.
+     * @property vBuffer ByteBuffer for chroma V plane.
+     */
     class I420Buffer(
         private val width: Int,
         private val height: Int,

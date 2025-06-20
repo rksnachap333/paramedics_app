@@ -8,6 +8,9 @@ import java.util.LinkedList;
 import java.util.concurrent.ConcurrentLinkedQueue;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+/**
+ * AudioTrackPlayer class class.
+ */
 public class AudioTrackPlayer {
 
     private static AudioTrack mAudioTrack;

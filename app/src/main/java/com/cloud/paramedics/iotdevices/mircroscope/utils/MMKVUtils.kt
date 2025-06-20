@@ -1,10 +1,23 @@
-
 package com.cloud.paramedics.iotdevices.mircroscope.utils
 
 import android.content.Context
 import android.os.Parcelable
 import com.tencent.mmkv.MMKV
 
+/**
+ * Utility object for simplified key-value storage using Tencent MMKV.
+ *
+ * Provides methods to initialize the MMKV engine and to save and retrieve
+ * various data types including String, Int, Long, Double, Float, Boolean,
+ * ByteArray, and Parcelable.
+ *
+ * Usage:
+ * ```kotlin
+ * MMKVUtils.init(context)
+ * MMKVUtils.set("key", 123)
+ * val value = MMKVUtils.getInt("key")
+ * ```
+ */
 object MMKVUtils {
 
     private val mKv: MMKV by lazy {

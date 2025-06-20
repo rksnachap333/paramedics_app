@@ -37,6 +37,9 @@
 #include "bitstream.h"
 #include "vbrquantize.h"
 #include "quantize.h"
+#include <string.h>
+#include <stdlib.h>
+
 #ifdef HAVE_XMMINTRIN_H
 #include "vector/lame_intrin.h"
 #endif

@@ -87,7 +87,13 @@ import retrofit2.Response
 import java.io.File
 import java.nio.ByteBuffer
 
-
+/**
+ * Activity for conducting live video calls between healthcare providers and patients.
+ *
+ * Manages OpenTok session lifecycle, audio/video streams, permission checks,
+ * peripheral device integrations (ECG, BP, weight scale, etc.), PIP mode,
+ * and real-time vitals data transmission over socket.
+ */
 class VideoCallActivity : AppCompatActivity(), Session.SessionListener,
     PublisherKit.PublisherListener, SubscriberKit.SubscriberListener,
     SubscriberKit.VideoListener, IBitmapListener, IDermaScopeFrameListener, IWeightScaleListener {
@@ -839,10 +845,6 @@ class VideoCallActivity : AppCompatActivity(), Session.SessionListener,
                 MinttiBluetoothDevicesList.scanDeviceList(this)
             }
 
-            /*  4 -> {
-                  imageId = R.drawable.ic_height_white
-                  binding.loaderImage.setBackgroundResource(R.drawable.ic_height)
-              }*/
 
             4 -> {
                 imageId = R.drawable.ic_weight_white

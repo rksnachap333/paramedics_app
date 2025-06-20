@@ -1,6 +1,7 @@
 plugins {
     id 'com.android.application'
     id 'org.jetbrains.kotlin.android'
+    id 'org.jetbrains.dokka'
 }
 
 android {
@@ -167,4 +168,8 @@ dependencies {
     implementation 'io.github.webrtc-sdk:android:125.6422.06.1'
 
 
+}
+
+dokkaHtml {
+    outputDirectory.set(file("$buildDir/dokka"))
 }

@@ -7,7 +7,14 @@ import android.util.AttributeSet
 import androidx.appcompat.widget.AppCompatButton
 import com.cloud.paramedics.R
 
-
+/**
+ * A Button that applies a custom font from the assets folder based on the 'fontName' XML attribute.
+ *
+ * @constructor Initializes the view and applies the custom font if provided in the layout attributes.
+ * @param context The Context the view is running in.
+ * @param attrs The attribute set containing custom attributes.
+ * @param defStyle The default style to apply to the view.
+ */
 class CustomButton : AppCompatButton {
     constructor(context: Context, attrs: AttributeSet?, defStyle: Int) : super(
         context,

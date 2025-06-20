@@ -23,6 +23,9 @@ import java.util.concurrent.ArrayBlockingQueue;
 import java.util.concurrent.ThreadPoolExecutor;
 import java.util.concurrent.TimeUnit;
 
+/**
+ * ChartView class class.
+ */
 public class ChartView extends SurfaceView implements SurfaceHolder.Callback, Runnable {
     public static final int TIME_IN_FRAME = 30;
 

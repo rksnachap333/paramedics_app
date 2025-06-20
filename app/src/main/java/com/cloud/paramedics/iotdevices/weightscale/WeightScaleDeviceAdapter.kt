@@ -12,6 +12,12 @@ import androidx.core.app.ActivityCompat
 import androidx.recyclerview.widget.RecyclerView
 import com.cloud.paramedics.R
 
+/**
+ * RecyclerView Adapter that displays a list of paired or discovered Bluetooth weight scale devices.
+ *
+ * @constructor Initializes the adapter with a list of BluetoothDevice objects.
+ * @param deviceList List of Bluetooth devices to display in the RecyclerView.
+ */
 class WeightScaleDeviceAdapter(private val deviceList: List<BluetoothDevice>) :
     RecyclerView.Adapter<WeightScaleDeviceAdapter.BluetoothViewHolder>() {
 

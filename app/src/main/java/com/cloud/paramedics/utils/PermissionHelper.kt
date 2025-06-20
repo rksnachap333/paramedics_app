@@ -8,6 +8,13 @@ import android.widget.Toast
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 
+/**
+ * Helper class for checking and requesting runtime permissions for storage and camera.
+ *
+ * Provides methods to verify permission status and prompt the user when needed.
+ *
+ * @param context Activity instance used for permission dialogs and callbacks.
+ */
 class PermissionHelper<T : Activity>(private val context: T) {
     companion object {
         private const val REQUEST_STORAGE_PERMISSION = 100

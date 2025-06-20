@@ -9,6 +9,11 @@ import io.socket.engineio.client.transports.WebSocket
 import org.json.JSONObject
 import java.net.URISyntaxException
 
+/**
+ * Manages a singleton Socket.IO client for real-time event communication.
+ *
+ * Use setSocket(), establishConnection(), and closeConnection() to control the socket lifecycle.
+ */
 object SocketHandler {
 
     lateinit var mSocket: Socket

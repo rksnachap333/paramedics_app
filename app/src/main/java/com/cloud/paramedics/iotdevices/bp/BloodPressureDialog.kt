@@ -25,6 +25,18 @@ import com.mintti.visionsdk.ble.callback.IBleWriteResponse
 import com.mintti.visionsdk.ble.callback.IBpResultListener
 import com.mintti.visionsdk.ble.callback.IRawBpDataCallback
 
+/**
+ * Singleton dialog for initiating and displaying blood pressure measurements via BLE devices.
+ *
+ * Handles the BLE measurement workflow by starting/stopping the cuff, collecting raw pressure and decompression data,
+ * and updating the UI with final systolic, diastolic, heart rate, and measurement duration values.
+ *
+ * Implements:
+ * - IBpResultListener for receiving processed blood pressure results.
+ * - IRawBpDataCallback for streaming raw pressure data points.
+ * - Handler.Callback for handling timed events and state updates.
+ * - IBleWriteResponse for BLE write confirmation callbacks.
+ */
 object BloodPressureDialog : IBpResultListener, IRawBpDataCallback, Handler.Callback,
     IBleWriteResponse {
 

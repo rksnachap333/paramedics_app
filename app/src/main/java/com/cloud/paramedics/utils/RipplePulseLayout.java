@@ -19,6 +19,9 @@ import androidx.annotation.RequiresApi;
 import com.cloud.paramedics.R;
 
 
+/**
+ * RipplePulseLayout class class.
+ */
 public class RipplePulseLayout extends RelativeLayout {
     public static final int DEFAULT_DURATION = 2000;
     public static final String RIPPLE_TYPE_FILL = "0";

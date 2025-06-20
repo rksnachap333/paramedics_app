@@ -13,6 +13,15 @@ import com.cloud.paramedics.utils.CustomButton
 import com.cloud.paramedics.utils.CustomTextView
 import com.cloud.paramedics.video.VideoCallActivity
 
+/**
+ * Dialog utility for displaying reading results of a selected medical device.
+ *
+ * @method dialog Shows the dialog with device name, icon, and confirm action.
+ * @param context The VideoCallActivity context for dialog display.
+ * @param name Label for the device shown in the dialog.
+ * @param imageId Resource ID of the device image to display.
+ * @param position Index position of the device in the list.
+ */
 object DeviceReadingDialog {
 
     fun dialog(context: VideoCallActivity, name: String, imageId: Int, position: Int) {

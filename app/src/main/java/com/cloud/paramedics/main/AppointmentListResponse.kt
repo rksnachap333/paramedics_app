@@ -3,18 +3,49 @@ package com.cloud.paramedics.main
 
 import com.google.gson.annotations.SerializedName
 
+/**
+ * Response wrapper for fetching patient appointments from the API.
+ *
+ * @property data Contains the appointments data payload including patient list and metadata.
+ * @property success Flag indicating whether the API call completed successfully.
+ */
 data class AppointmentListResponse(
     @SerializedName("data")
     val `data`: Data = Data(),
     @SerializedName("success")
     val success: Boolean = false
 ) {
+    /**
+     * Payload containing a list of patient appointments and total record count.
+     *
+     * @property patientsList List of patient appointment details.
+     * @property totalRecords Total number of appointment records available.
+     */
     data class Data(
         @SerializedName("patientsList")
         val patientsList: ArrayList<Patients> = ArrayList(),
         @SerializedName("totalRecords")
         val totalRecords: Int = 0
     ) {
+        /**
+         * Represents detailed information for a patient's appointment.
+         *
+         * @property appointmentId Unique identifier for the appointment.
+         * @property appointmentDate Scheduled date of the appointment.
+         * @property appointmentStart Scheduled start time.
+         * @property appointmentEnd Scheduled end time.
+         * @property appointmentStatus Current status (e.g., scheduled, completed).
+         * @property appointmentType Type/category of the appointment.
+         * @property fullname Full name of the patient.
+         * @property regId Registration ID assigned to the patient.
+         * @property patientId Unique patient identifier in the system.
+         * @property doctorDetails Details about the assigned doctor.
+         * @property kioskDetails Information about the kiosk where patient registered.
+         * @property mobile Contact phone number of the patient.
+         * @property firstname First name of the patient.
+         * @property lastname Last name of the patient.
+         * @property token Queue token number for the appointment.
+         */
         data class Patients(
             @SerializedName("aadhaar_no")
             val aadhaarNo: String = "",

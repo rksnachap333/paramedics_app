@@ -10,6 +10,12 @@ import android.media.RingtoneManager
 import android.util.Log
 import com.cloud.paramedics.R
 
+/**
+ * Handles playing and stopping audio tones such as ringtone and in-call progress tone.
+ *
+ * @constructor Creates an AudioPlayer instance for the provided context.
+ * @param context Android context used to access audio services and sound resources.
+ */
 class AudioPlayer(private val context: Context) {
 
     companion object {

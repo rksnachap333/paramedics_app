@@ -14,6 +14,13 @@ import com.cloud.paramedics.utils.AppUtils
 import com.cloud.paramedics.utils.CustomButton
 import com.cloud.paramedics.utils.CustomEditText
 
+/**
+ * Provides a dialog interface for uploading or capturing documents
+ * related to a given appointment.
+ *
+ * Use the dialog() function to display a file/camera chooser
+ * and handle user actions.
+ */
 object UploadDocument {
 
 

@@ -18,6 +18,15 @@ import retrofit2.Call
 import retrofit2.Callback
 import retrofit2.Response
 
+/**
+ * Activity for user authentication via one-time password (OTP).
+ *
+ * Displays UI to enter mobile number and OTP, manages OTP requests
+ * and verifies the code to complete login.
+ *
+ * @property binding View binding for the OTP login screen layout.
+ * @property domainName Tenant domain used for API context.
+ */
 class LoginWithOtpActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityLoginOtpBinding

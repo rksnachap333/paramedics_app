@@ -17,8 +17,13 @@ import java.io.File
 import java.io.FileOutputStream
 import java.util.regex.Pattern
 
+/**
+ * Collection of application-wide utility functions for UI toast display,
+ * network connectivity checks, file and image conversions, and URI path handling.
+ */
 object AppUtils {
-    const val BASE_URL = "https://dev-cc-apigateway.dreamstechnologies.com/"
+//    const val BASE_URL = "https://dev-cc-apigateway.dreamstechnologies.com/"
+    const val BASE_URL = "https://lifesync-apigateway.smoothtalk.in/"
 
     fun showToast(context: Context, msg: String) {
         Toast.makeText(context, msg, Toast.LENGTH_SHORT).show()

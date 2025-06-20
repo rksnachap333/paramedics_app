@@ -13,6 +13,10 @@ import com.cloud.paramedics.utils.SessionHandler
 import com.cloud.paramedics.video.VideoCallActivity
 import com.google.gson.Gson
 
+/**
+ * Splash screen Activity that checks user session and navigates to either the main dashboard
+ * or hospital selection after a short delay.
+ */
 class WelcomeScreenActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivitySplashBinding

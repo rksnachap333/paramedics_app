@@ -60,7 +60,14 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import java.util.*
 
-
+/**
+ * Fragment for auto-focus microscope mode within a video call.
+ *
+ * Hosts continuous camera feed with auto-focusing capabilities and provides UI for
+ * capture, recording, and effect interactions.
+ *
+ * @param context Listener to receive derma-scope frame callbacks for auto-focus feed.
+ */
 class AutoScopeFragment(val context: IDermaScopeFrameListener) : CameraFragment(), View.OnClickListener, CaptureMediaView.OnViewClickListener {
     private var mMultiCameraDialog: MultiCameraDialog? = null
     private lateinit var mMoreBindingView: DialogMoreBinding

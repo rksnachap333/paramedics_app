@@ -38,23 +38,49 @@ tasks.withType(JavaCompile) {
 	compileTask -> compileTask.dependsOn ndkBuild
 }
 
+
 String getNdkBuildPath() {
-	def ndkBuildingDir = System.getenv("NDK_HOME")
-	if (ndkBuildingDir==null || ndkBuildingDir.isEmpty()) {
+	def ndkBuildingDir = System.getenv("NDK_HOME") // Check system environment variable
+	if (ndkBuildingDir == null || ndkBuildingDir.isEmpty()) {
 		Properties properties = new Properties()
-		properties.load(project.rootProject.file('local.properties').newDataInputStream())
-		ndkBuildingDir = properties.getProperty("ndk.dir")
+		def localProps = project.rootProject.file('local.properties')
+		if (localProps.exists()) {
+			properties.load(localProps.newDataInputStream())
+			ndkBuildingDir = properties.getProperty("ndk.dir") // Get from local.properties
+		}
 	}
 
-	ndkBuildingDir = 'D:\\Sdk\\ndk\\21.4.7075529'
-	def ndkBuildPath = ndkBuildingDir
-	if (Os.isFamily(Os.FAMILY_WINDOWS)) {
-		ndkBuildPath = ndkBuildingDir + '/ndk-build.cmd'
-	} else {
-		ndkBuildPath = ndkBuildingDir + '/ndk-build'
+	if (ndkBuildingDir == null || ndkBuildingDir.isEmpty()) {
+		throw new GradleException("NDK path not found! Set 'ndk.dir' in local.properties")
 	}
+
+	// Ensure proper formatting of paths
+	def ndkBuildPath = Os.isFamily(Os.FAMILY_WINDOWS)
+			? ndkBuildingDir + "\\ndk-build.cmd"
+			: ndkBuildingDir + "/ndk-build"
+
 	return ndkBuildPath
 }
+
+
+//String getNdkBuildPath() {
+//	def ndkBuildingDir = System.getenv("NDK_HOME")
+//	if (ndkBuildingDir==null || ndkBuildingDir.isEmpty()) {
+//		Properties properties = new Properties()
+//		properties.load(project.rootProject.file('local.properties').newDataInputStream())
+//		ndkBuildingDir = properties.getProperty("ndk.dir")
+//	}
+//
+////	ndkBuildingDir = 'D:\\Sdk\\ndk\\21.4.7075529'
+////	ndkBuildingDir = 'C:\\Users\\Reve\\AppData\\Local\\Android\\Sdk\\ndk\\29.0.13113456'
+//	def ndkBuildPath = ndkBuildingDir
+//	if (Os.isFamily(Os.FAMILY_WINDOWS)) {
+//		ndkBuildPath = ndkBuildingDir + '/ndk-build.cmd'
+//	} else {
+//		ndkBuildPath = ndkBuildingDir + '/ndk-build'
+//	}
+//	return ndkBuildPath
+//}
 
 task ndkBuild(type: Exec, description: 'Compile JNI source via NDK') {
 	println('executing ndkBuild')
@@ -65,7 +91,7 @@ task ndkBuild(type: Exec, description: 'Compile JNI source via NDK') {
 task ndkClean(type: Exec, description: 'clean JNI libraries') {
 	println('executing ndkBuild clean')
 	def ndkBuildPath = getNdkBuildPath();
-	commandLine ndkBuildPath, 'clean', '-C', file('src/main').absolutePath
+	commandLine ndkBuildPath, 'clean', '-C', file('src/main/jni').absolutePath
 }
 
 clean.dependsOn 'ndkClean'

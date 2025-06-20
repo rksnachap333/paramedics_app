@@ -21,7 +21,12 @@ import com.mintti.visionsdk.ble.callback.IBtResultListener
 import com.mintti.visionsdk.ble.callback.IRawBtDataCallback
 import kotlin.math.round
 
-
+/**
+ * Dialog for initiating and displaying temperature measurements via Mintti BLE devices.
+ *
+ * Handles starting/stopping temperature readings, displays results,
+ * and invokes callback to send measured value back to the VideoCallActivity.
+ */
 object TemperatureDialog : IBtResultListener, IBleWriteResponse,
     IRawBtDataCallback {
 

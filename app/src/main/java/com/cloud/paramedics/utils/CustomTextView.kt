@@ -7,6 +7,14 @@ import android.util.AttributeSet
 import androidx.appcompat.widget.AppCompatTextView
 import com.cloud.paramedics.R
 
+/**
+ * A TextView that applies a custom font from the assets folder specified by the 'fontName' XML attribute.
+ *
+ * @constructor Initializes the view and applies the custom font if provided in the layout attributes.
+ * @param context The Context the view is running in.
+ * @param attrs The attribute set containing custom attributes.
+ * @param defStyle The default style to apply to the view.
+ */
 class CustomTextView : AppCompatTextView {
 
     constructor(context: Context, attrs: AttributeSet?, defStyle: Int) : super(context, attrs, defStyle) {
