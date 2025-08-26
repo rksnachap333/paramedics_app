@@ -63,23 +63,23 @@ class LoginActivity : AppCompatActivity() {
         }
 
         binding.btLogin.setOnClickListener {
-            if (binding.userName.text.toString().isEmpty()) {
-                AppUtils.showToast(this@LoginActivity, getString(R.string.enter_username))
-            } else if (binding.password.text!!.isEmpty()) {
-                AppUtils.showToast(this@LoginActivity, getString(R.string.enter_password))
-            } else {
-                if (isNetworkAvailable(this@LoginActivity)) {
-                    callLoginApi()
-                } else {
-                    AppUtils.showToast(
-                        this@LoginActivity,
-                        getString(R.string.no_internet_connection)
-                    )
-                }
-            }
+//            if (binding.userName.text.toString().isEmpty()) {
+//                AppUtils.showToast(this@LoginActivity, getString(R.string.enter_username))
+//            } else if (binding.password.text!!.isEmpty()) {
+//                AppUtils.showToast(this@LoginActivity, getString(R.string.enter_password))
+//            } else {
+//                if (isNetworkAvailable(this@LoginActivity)) {
+//                    callLoginApi()
+//                } else {
+//                    AppUtils.showToast(
+//                        this@LoginActivity,
+//                        getString(R.string.no_internet_connection)
+//                    )
+//                }
+//            }
 
-//            startActivity(Intent(this@LoginActivity, MainActivity::class.java))
-//            finish()
+            startActivity(Intent(this@LoginActivity, MainActivity::class.java))
+            finish()
         }
 
         binding.chooseTenant.setOnClickListener {

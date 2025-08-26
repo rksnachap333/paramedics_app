@@ -18,6 +18,7 @@ import androidx.appcompat.app.AlertDialog
 import com.cloud.paramedics.R
 import com.cloud.paramedics.databinding.DialogBpBinding
 import com.cloud.paramedics.iotdevices.stethoscope.StethoscopeDialog
+import com.cloud.paramedics.main.MainActivity
 import com.cloud.paramedics.video.VideoCallActivity
 import com.mintti.visionsdk.ble.BleManager
 import com.mintti.visionsdk.ble.bean.MeasureType
@@ -54,7 +55,8 @@ object BloodPressureDialog : IBpResultListener, IRawBpDataCallback, Handler.Call
 
     lateinit var alertDialog: AlertDialog
     lateinit var bind: DialogBpBinding
-    lateinit var mContext: VideoCallActivity
+//    lateinit var mContext: VideoCallActivity
+    lateinit var mContext: MainActivity
 
     private val handler = Handler(Looper.getMainLooper(), this)
 
@@ -69,7 +71,7 @@ object BloodPressureDialog : IBpResultListener, IRawBpDataCallback, Handler.Call
 
         val displayRectangle = Rect()
         val window: Window = context.window
-        mContext = context
+//        mContext = context
         window.decorView.getWindowVisibleDisplayFrame(displayRectangle)
 
         val dialogBuilder: AlertDialog.Builder =
@@ -120,6 +122,80 @@ object BloodPressureDialog : IBpResultListener, IRawBpDataCallback, Handler.Call
             BleManager.getInstance().disconnect()
             context.binding.menuLayout.visibility = View.GONE
             context.binding.connectDoctor.visibility = View.VISIBLE
+            context.binding.llConnectDoctor.visibility = View.VISIBLE
+
+            context.binding.layoutRipplepulse.visibility = View.GONE
+            context.binding.layoutRipplepulse.stopRippleAnimation()
+            context.binding.layoutRipplepulse.visibility = View.GONE
+            context.binding.loaderImage.visibility = View.GONE
+        }
+
+        try {
+            if (!(context as Activity).isFinishing) {
+                alertDialog.show()
+            }
+        }
+        catch (e: WindowManager.BadTokenException) {
+            e.printStackTrace()
+        }
+
+    }
+    fun showBPDialog(context: MainActivity) {
+        initListener()
+
+        val displayRectangle = Rect()
+        val window: Window = context.window
+        mContext = context
+        window.decorView.getWindowVisibleDisplayFrame(displayRectangle)
+
+        val dialogBuilder: AlertDialog.Builder =
+            AlertDialog.Builder(context, R.style.RoundedCornersDialog)
+
+        val inflater: LayoutInflater = context.layoutInflater
+        bind = DialogBpBinding.inflate(inflater)
+        dialogBuilder.setView(bind.root)
+        bind.groupPicker.visibility = View.GONE
+
+
+
+        alertDialog = dialogBuilder.create()
+
+
+        alertDialog.window!!.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
+        alertDialog.window!!.decorView.setBackgroundResource(R.drawable.dialog_bg)
+
+        alertDialog.window!!.setLayout(
+            (displayRectangle.width() * 0.9f).toInt(),
+            (displayRectangle.height() * 0.7f).toInt()
+        )
+
+        //   alertDialog.setCancelable(false)
+        bind.btMeasureBp.setOnClickListener {
+            if (bind.btMeasureBp.text.equals(mContext.getString(R.string.start_measure))) {
+                BleManager.getInstance().startMeasure(MeasureType.TYPE_BP, this)
+                bind.btMeasureBp.text = mContext.getString(R.string.end_measure)
+                handler.sendEmptyMessageDelayed(MSG_DURATION, 1000)
+            } else {
+                handler.removeMessages(MSG_DURATION)
+                BleManager.getInstance().stopMeasure(MeasureType.TYPE_BP, this)
+                bind.btMeasureBp.text = mContext.getString(R.string.start_measure)
+            }
+        }
+
+        bind.submit.setOnClickListener(object : View.OnClickListener {
+            override fun onClick(p0: View?) {
+                alertDialog.dismiss()
+
+//                context.callBPApi(bind.tvSystolicValue.text.toString(), bind.tvDiastolicValue.text.toString(),
+//                    bind.tvHrValue.text.toString(),bind.tvDeDataSize.text.toString(),bind.tvDuration.text.toString())
+            }
+
+        })
+
+        alertDialog.setOnDismissListener {
+            BleManager.getInstance().disconnect()
+            context.binding.menuLayout.visibility = View.GONE
+//            context.binding.connectDoctor.visibility = View.VISIBLE
             context.binding.llConnectDoctor.visibility = View.VISIBLE
 
             context.binding.layoutRipplepulse.visibility = View.GONE
@@ -212,7 +288,7 @@ object BloodPressureDialog : IBpResultListener, IRawBpDataCallback, Handler.Call
                             "\"measuring_time\":\"" + bind.tvDuration.text.toString() + "\"" +
                             "}"
                 Log.e("json", json)
-                mContext.showLayouts(json, null)
+//                mContext.showLayouts(json, null)
                 return true
             }
 

@@ -20,6 +20,7 @@ import com.cloud.paramedics.R
 import com.cloud.paramedics.databinding.DialogBgBinding
 import com.cloud.paramedics.iotdevices.bp.BloodPressureDialog
 import com.cloud.paramedics.iotdevices.stethoscope.StethoscopeDialog
+import com.cloud.paramedics.main.MainActivity
 import com.cloud.paramedics.utils.AppUtils.showToast
 import com.cloud.paramedics.video.VideoCallActivity
 import com.linktop.constant.TestPaper
@@ -42,7 +43,8 @@ object BloodGlucoseDialog : IBgResultListener, Handler.Callback, IBleWriteRespon
 
     lateinit var alertDialog: AlertDialog
     lateinit var bind: DialogBgBinding
-    lateinit var mContext: VideoCallActivity
+//    lateinit var mContext: VideoCallActivity
+    lateinit var mContext: MainActivity
 
     private const val MSG_ADJUST_FAILED = 2
     private const val MSG_WAIT_INSERT = 3
@@ -66,7 +68,7 @@ object BloodGlucoseDialog : IBgResultListener, Handler.Callback, IBleWriteRespon
 
         val displayRectangle = Rect()
         val window: Window = context.window
-        mContext = context
+//        mContext = context
         window.decorView.getWindowVisibleDisplayFrame(displayRectangle)
 
         val dialogBuilder: AlertDialog.Builder =
@@ -112,6 +114,73 @@ object BloodGlucoseDialog : IBgResultListener, Handler.Callback, IBleWriteRespon
             BleManager.getInstance().disconnect()
             context.binding.menuLayout.visibility = View.GONE
             context.binding.connectDoctor.visibility = View.VISIBLE
+            context.binding.llConnectDoctor.visibility = View.VISIBLE
+
+            context.binding.layoutRipplepulse.visibility = View.GONE
+            context.binding.layoutRipplepulse.stopRippleAnimation()
+            context.binding.layoutRipplepulse.visibility = View.GONE
+            context.binding.loaderImage.visibility = View.GONE
+        }
+        try {
+            if (!(context as Activity).isFinishing) {
+                alertDialog.show()
+            }
+        }
+        catch (e: WindowManager.BadTokenException) {
+            e.printStackTrace()
+        }
+
+    }
+    fun showBGDialog(context: MainActivity) {
+
+        val displayRectangle = Rect()
+        val window: Window = context.window
+        mContext = context
+        window.decorView.getWindowVisibleDisplayFrame(displayRectangle)
+
+        val dialogBuilder: AlertDialog.Builder =
+            AlertDialog.Builder(context, R.style.RoundedCornersDialog)
+
+        val inflater: LayoutInflater = context.layoutInflater
+        bind = DialogBgBinding.inflate(inflater)
+        dialogBuilder.setView(bind.root)
+
+
+        alertDialog = dialogBuilder.create()
+
+
+        alertDialog.window!!.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
+        alertDialog.window!!.decorView.setBackgroundResource(R.drawable.dialog_bg)
+
+        alertDialog.window!!.setLayout(
+            (displayRectangle.width() * 0.8f).toInt(),
+            (displayRectangle.height() * 0.7f).toInt()
+        )
+
+        //   alertDialog.setCancelable(false)
+
+        initListener()
+
+        bind.submit.setOnClickListener(object : View.OnClickListener {
+            override fun onClick(p0: View?) {
+                alertDialog.dismiss()
+               /* val json =
+                    "{\"sugar_value\":\"" + "0.0mmol/L"+ "\"," +
+                            "\"glucose_sum\":\"" + "786" + "\"," +
+                            "\"bg_count\":\"" + "3000" + "\"" + "}"
+                Log.e("json", json)
+                mContext.showLayouts(json, null)*/
+//                context.callBloodSugarApi(bind.tvBgResult.text.toString(),
+//                    bind.tvGlucoseSum.text.toString(),
+//                    bind.tvBgCount.text.toString())
+            }
+
+        })
+
+        alertDialog.setOnDismissListener {
+            BleManager.getInstance().disconnect()
+            context.binding.menuLayout.visibility = View.GONE
+//            context.binding.connectDoctor.visibility = View.VISIBLE
             context.binding.llConnectDoctor.visibility = View.VISIBLE
 
             context.binding.layoutRipplepulse.visibility = View.GONE
@@ -346,7 +415,7 @@ object BloodGlucoseDialog : IBgResultListener, Handler.Callback, IBleWriteRespon
                             "\"glucose_sum\":\"" + bind.tvGlucoseSum.text.toString() + "\"," +
                             "\"bg_count\":\"" + bind.tvBgCount.text.toString() + "\"" + "}"
                 Log.e("json", json)
-                mContext.showLayouts(json, null)
+//                mContext.showLayouts(json, null)
             }
         }
     }

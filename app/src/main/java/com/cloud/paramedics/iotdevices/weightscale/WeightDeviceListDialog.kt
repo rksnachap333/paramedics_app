@@ -30,6 +30,7 @@ import androidx.core.app.ActivityCompat
 import com.cloud.paramedics.R
 import com.cloud.paramedics.databinding.DialogBluetoothDevicesBinding
 import com.cloud.paramedics.databinding.DialogWeightBinding
+import com.cloud.paramedics.main.MainActivity
 import com.cloud.paramedics.video.VideoCallActivity
 import java.util.UUID
 
@@ -44,7 +45,8 @@ object WeightDeviceListDialog {
     lateinit var alertDetailsDialog: AlertDialog
     lateinit var bind: DialogBluetoothDevicesBinding
     lateinit var bindDetail: DialogWeightBinding
-    lateinit var mContext: VideoCallActivity
+//    lateinit var mContext: VideoCallActivity
+    lateinit var mContext: MainActivity
     lateinit var iWeightScaleListener: IWeightScaleListener
 
     private lateinit var bluetoothAdapter: BluetoothAdapter
@@ -61,8 +63,60 @@ object WeightDeviceListDialog {
     fun uuidFromShortString(uuid: String?): UUID {
         return UUID.fromString(String.format("0000%s-0000-1000-8000-00805f9b34fb", uuid))
     }
+//
+//    fun showWeightDevicesDialog(context: VideoCallActivity) {
+//        bluetoothDevicesList.clear()
+//        val displayRectangle = Rect()
+//        val window: Window = context.window
+//        mContext = context
+//        iWeightScaleListener = context
+//        window.decorView.getWindowVisibleDisplayFrame(displayRectangle)
+//
+//        val dialogBuilder: AlertDialog.Builder =
+//            AlertDialog.Builder(context, R.style.RoundedCornersDialog)
+//
+//        val inflater: LayoutInflater = context.layoutInflater
+//        bind = DialogBluetoothDevicesBinding.inflate(inflater)
+//        dialogBuilder.setView(bind.root)
+//
+//        alertDialog = dialogBuilder.create()
+//
+//        alertDialog.window!!.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
+//        alertDialog.window!!.decorView.setBackgroundResource(R.drawable.dialog_bg)
+//
+//        alertDialog.window!!.setLayout(
+//            (displayRectangle.width() * 0.7f).toInt(),
+//            (displayRectangle.height() * 0.5f).toInt()
+//        )
+//
+//
+//        alertDialog.setOnDismissListener {
+//            // mContext.unregisterReceiver(deviceDiscoveryReceiver)
+//            // mContext.unregisterReceiver(pairingReceiver)
+//            context.binding.menuLayout.visibility = View.GONE
+//            context.binding.connectDoctor.visibility = View.VISIBLE
+//            context.binding.llConnectDoctor.visibility = View.VISIBLE
+//
+//            context.binding.layoutRipplepulse.visibility = View.GONE
+//            context.binding.layoutRipplepulse.stopRippleAnimation()
+//            context.binding.layoutRipplepulse.visibility = View.GONE
+//            context.binding.loaderImage.visibility = View.GONE
+//            mContext.unregisterReceiver(receiver)
+//        }
+//
+//
+//        init()
+//
+//        try {
+//            if (!(context as Activity).isFinishing) {
+//                alertDialog.show()
+//            }
+//        } catch (e: WindowManager.BadTokenException) {
+//            e.printStackTrace()
+//        }
+//    }
 
-    fun showWeightDevicesDialog(context: VideoCallActivity) {
+    fun showWeightDevicesDialog(context: MainActivity) {
         bluetoothDevicesList.clear()
         val displayRectangle = Rect()
         val window: Window = context.window
@@ -92,7 +146,7 @@ object WeightDeviceListDialog {
             // mContext.unregisterReceiver(deviceDiscoveryReceiver)
             // mContext.unregisterReceiver(pairingReceiver)
             context.binding.menuLayout.visibility = View.GONE
-            context.binding.connectDoctor.visibility = View.VISIBLE
+//            context.binding.connectDoctor.visibility = View.VISIBLE
             context.binding.llConnectDoctor.visibility = View.VISIBLE
 
             context.binding.layoutRipplepulse.visibility = View.GONE
@@ -280,6 +334,8 @@ object WeightDeviceListDialog {
                 BluetoothProfile.STATE_CONNECTED -> {
                     alertDialog.dismiss()
                     iWeightScaleListener.loader(true)
+
+                    Log.e("Bluetooth", "Disconnected from GATT server")
 
                     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
                         if (ActivityCompat.checkSelfPermission(
@@ -722,8 +778,7 @@ object WeightDeviceListDialog {
         return "" + String.format("%.2f", value).toDouble() + unit
     }
 
-
-    fun showWeightDetailsDialog(context: VideoCallActivity, valueBundle: String) {
+    fun showWeightDetailsDialog(context: MainActivity, valueBundle: String) {
         mContext = context
         val displayRectangle = Rect()
         val window: Window = mContext.window
@@ -757,7 +812,7 @@ object WeightDeviceListDialog {
 
         bindDetail.submit.setOnClickListener(object : View.OnClickListener {
             override fun onClick(p0: View?) {
-                mContext.callWeightApi(valueBundle)
+//                mContext.callWeightApi(valueBundle)
                 alertDetailsDialog.dismiss()
             }
         })
@@ -769,5 +824,52 @@ object WeightDeviceListDialog {
             e.printStackTrace()
         }
     }
+
+//    fun showWeightDetailsDialog(context: VideoCallActivity, valueBundle: String) {
+//        mContext = context
+//        val displayRectangle = Rect()
+//        val window: Window = mContext.window
+//        window.decorView.getWindowVisibleDisplayFrame(displayRectangle)
+//
+//        val dialogBuilder: AlertDialog.Builder =
+//            AlertDialog.Builder(mContext, R.style.RoundedCornersDialog)
+//
+//        val inflater: LayoutInflater = mContext.layoutInflater
+//        bindDetail = DialogWeightBinding.inflate(inflater)
+//        dialogBuilder.setView(bindDetail.root)
+//
+//        alertDetailsDialog = dialogBuilder.create()
+//
+//        alertDetailsDialog.window!!.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
+//        alertDetailsDialog.window!!.decorView.setBackgroundResource(R.drawable.dialog_bg)
+//
+//        alertDetailsDialog.window!!.setLayout(
+//            (displayRectangle.width() * 0.7f).toInt(),
+//            (displayRectangle.height() * 0.5f).toInt()
+//        )
+//
+//        bindDetail.tvWeight.text = valueBundle
+//
+//        bindDetail.btMeasureBt.setOnClickListener(object : View.OnClickListener {
+//            override fun onClick(p0: View?) {
+//                bindDetail.tvWeight.text = ""
+//                init()
+//            }
+//        })
+//
+//        bindDetail.submit.setOnClickListener(object : View.OnClickListener {
+//            override fun onClick(p0: View?) {
+//                mContext.callWeightApi(valueBundle)
+//                alertDetailsDialog.dismiss()
+//            }
+//        })
+//        try {
+//            if (!(mContext as Activity).isFinishing) {
+//                alertDetailsDialog.show()
+//            }
+//        } catch (e: WindowManager.BadTokenException) {
+//            e.printStackTrace()
+//        }
+//    }
 }
 

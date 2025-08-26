@@ -6,6 +6,7 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
 import com.cloud.paramedics.databinding.AdapterDeviceItemBinding
+import com.cloud.paramedics.main.MainActivity
 import com.cloud.paramedics.video.VideoCallActivity
 
 /**
@@ -45,8 +46,11 @@ class DevicesItemAdapter(val context: Context, var deviceList: ArrayList<Devices
 
             holder.itemView.setOnClickListener(object :View.OnClickListener{
                 override fun onClick(p0: View?) {
-                    ((context) as VideoCallActivity).openDeviceDialog(holder.absoluteAdapterPosition,
-                    deviceList[holder.absoluteAdapterPosition].name)
+//                    ((context) as VideoCallActivity).openDeviceDialog(holder.absoluteAdapterPosition,
+//                    deviceList[holder.absoluteAdapterPosition].name)
+
+                    ((context) as MainActivity).openDeviceDialog(holder.absoluteAdapterPosition,
+                        deviceList[holder.absoluteAdapterPosition].name)
                 }
 
             })

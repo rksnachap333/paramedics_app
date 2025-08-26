@@ -209,7 +209,7 @@ class DermaScopeFragment(
         dermaScopePublisher!!.cycleCamera()
 
         mViewBinding.cameraViewContainer.addView(dermaScopePublisher!!.view)
-        mSession!!.publish(dermaScopePublisher)
+//        mSession!!.publish(dermaScopePublisher)
 
     }
 

@@ -16,6 +16,7 @@ import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import com.cloud.paramedics.R
 import com.cloud.paramedics.databinding.DialogStethoscopeBinding
+import com.cloud.paramedics.main.MainActivity
 import com.cloud.paramedics.video.VideoCallActivity
 import com.kl.minttisdk.bean.EchoMode
 import com.kl.minttisdk.ble.BleManager
@@ -50,13 +51,14 @@ object StethoscopeDialog {
     const val RECORDER_SAMPLERATE = 8000
     lateinit var alertDialog: AlertDialog
     lateinit var bind: DialogStethoscopeBinding
-    lateinit var mContext: VideoCallActivity
+//    lateinit var mContext: VideoCallActivity
+    lateinit var mContext: MainActivity
 
     fun showStethoscopeDialog(context: VideoCallActivity) {
         initListeners()
         val displayRectangle = Rect()
         val window: Window = context.window
-        mContext = context
+//        mContext = context
         window.decorView.getWindowVisibleDisplayFrame(displayRectangle)
 
         val dialogBuilder: AlertDialog.Builder =
@@ -161,6 +163,115 @@ object StethoscopeDialog {
             }
         })
     }
+    fun showStethoscopeDialog(context: MainActivity) {
+        initListeners()
+        val displayRectangle = Rect()
+        val window: Window = context.window
+        mContext = context
+        window.decorView.getWindowVisibleDisplayFrame(displayRectangle)
+
+        val dialogBuilder: AlertDialog.Builder =
+            AlertDialog.Builder(context, R.style.RoundedCornersDialog)
+
+        val inflater: LayoutInflater = context.layoutInflater
+        bind = DialogStethoscopeBinding.inflate(inflater)
+        dialogBuilder.setView(bind.root)
+
+
+        bind.tvPower.text = "0%"
+        bind.tvHeartRate.text = "0 BPM"
+        bind.tvEchoMode.text = "bell"
+
+        alertDialog = dialogBuilder.create()
+
+
+        alertDialog.window!!.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
+        alertDialog.window!!.decorView.setBackgroundResource(R.drawable.dialog_bg)
+
+        alertDialog.window!!.setLayout(
+            (displayRectangle.width() * 0.7f).toInt(),
+            (displayRectangle.height() * 0.85f).toInt()
+        )
+
+        //   alertDialog.setCancelable(false)
+
+        bind.submit.setOnClickListener(object : View.OnClickListener {
+            override fun onClick(p0: View?) {
+                alertDialog.dismiss()
+
+//                context.callStethoscopeApi(
+//                    bind.tvHeartRate.text.toString(),
+//                    wavFile, bind.tvEchoMode.text.toString()
+//                )
+            }
+        })
+
+        alertDialog.setOnDismissListener {
+            BleManager.getInstance().disconnect()
+            context.binding.menuLayout.visibility = View.GONE
+//            context.binding.connectDoctor.visibility = View.VISIBLE
+            context.binding.llConnectDoctor.visibility = View.VISIBLE
+
+            context.binding.layoutRipplepulse.visibility = View.GONE
+            context.binding.layoutRipplepulse.stopRippleAnimation()
+            context.binding.layoutRipplepulse.visibility = View.GONE
+            context.binding.loaderImage.visibility = View.GONE
+        }
+
+
+        try {
+            if (!(context as Activity).isFinishing) {
+                alertDialog.show()
+            }
+        }
+        catch (e: WindowManager.BadTokenException) {
+            e.printStackTrace()
+        }
+
+
+
+        bind.btnReceiveData.setOnClickListener {
+            if (!BleManager.getInstance().isConnected) {
+                Toast.makeText(context, "ble_device_not_connect", Toast.LENGTH_SHORT)
+                    .show()
+            } else {
+                if (!bind.btnReceiveData.isSelected()) {
+                    bind.btnReceiveData.isSelected = true
+                    bind.btnReceiveData.text = "Stop measuring"
+                    createFile()
+                    audioTrackPlayer.play()
+                    BleManager.getInstance().notifyAudioData()
+                } else {
+                    bind.btnReceiveData.isSelected = false
+                    bind.btnReceiveData.text = context.getString(R.string.start_measure)
+                    audioTrackPlayer.stop()
+                    closeFile()
+                    BleManager.getInstance().unNotifyAudioData()
+                    bind.waveView.clearDatas()
+
+                    /*val json = "{\"value\":\"" + bind.tvHeartRate.text.toString() + "\"," +
+                            "\"mode\":\"" + bind.tvEchoMode.text.toString() + "\"}"
+                    Log.e("json", json)
+                       mContext.showLayouts(json, wavFile)*/
+                }
+            }
+        }
+
+        bind.btnEchoMode.setOnClickListener(View.OnClickListener {
+            if (!BleManager.getInstance().isConnected) {
+                Toast.makeText(context, "ble_device_not_connect", Toast.LENGTH_SHORT)
+                    .show()
+                return@OnClickListener
+            }
+            if (!bind.btnEchoMode.isSelected) {
+                bind.btnEchoMode.isSelected = true
+                BleManager.getInstance().setEchoModeSwitch(EchoMode.MODE_DIAPHRAGM_ECHO)
+            } else {
+                bind.btnEchoMode.isSelected = false
+                BleManager.getInstance().setEchoModeSwitch(EchoMode.MODE_BELL_ECHO)
+            }
+        })
+    }
 
     private fun initListeners() {
         BleManager.getInstance().addConnectionListener(bleConnectStatusListener)
@@ -203,7 +314,7 @@ object StethoscopeDialog {
              //   Log.e("", ""+processData)
                 val json = "{\"value\":\"" + processData.contentToString()+ "\"}"
                 Log.e("json", json)
-                mContext.emitAudio(json)
+//                mContext.emitAudio(json)
                 audioTrackPlayer.writeData(processData)
                 bind.waveView.addWaveData(processData)
             }

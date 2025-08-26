@@ -2,15 +2,21 @@ package com.cloud.paramedics.main
 
 import android.Manifest
 import android.app.Activity
+import android.app.PictureInPictureParams
 import android.content.Intent
 import android.graphics.Bitmap
+import android.graphics.BitmapFactory
+import android.graphics.Point
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
 import android.provider.MediaStore
 import android.text.Editable
 import android.text.TextWatcher
 import android.util.Log
+import android.util.Rational
 import android.view.View
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
@@ -18,9 +24,24 @@ import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.cardview.widget.CardView
 import androidx.recyclerview.widget.LinearLayoutManager
+import com.clj.fastble.BleManager
 import com.cloud.paramedics.R
 import com.cloud.paramedics.databinding.ActivityMainBinding
+import com.cloud.paramedics.devices.DevicesItemAdapter
+import com.cloud.paramedics.devices.DevicesListModel
 import com.cloud.paramedics.devices.UpdateVitalResponse
+import com.cloud.paramedics.iotdevices.bloodglucose.BloodGlucoseDialog
+import com.cloud.paramedics.iotdevices.bp.BloodPressureDialog
+import com.cloud.paramedics.iotdevices.ecg.ECGDialog
+import com.cloud.paramedics.iotdevices.mircroscope.BitmapVideoCapturer
+import com.cloud.paramedics.iotdevices.mircroscope.MicroscopeDialog
+import com.cloud.paramedics.iotdevices.spo2.SpO2Dialog
+import com.cloud.paramedics.iotdevices.stethoscope.BluetoothDevicesList
+import com.cloud.paramedics.iotdevices.stethoscope.StethoscopeDialog
+import com.cloud.paramedics.iotdevices.temperature.MinttiBluetoothDevicesList
+import com.cloud.paramedics.iotdevices.temperature.TemperatureDialog
+import com.cloud.paramedics.iotdevices.weightscale.IWeightScaleListener
+import com.cloud.paramedics.iotdevices.weightscale.WeightDeviceListDialog
 import com.cloud.paramedics.login.LoginActivity
 import com.cloud.paramedics.utils.AppUtils
 import com.cloud.paramedics.utils.Constants
@@ -34,6 +55,11 @@ import com.cloud.paramedics.utils.SocketHandler.mSocket
 import com.cloud.paramedics.video.VideoCallActivity
 import com.cloud.paramedics.webservice.RetrofitClient
 import com.google.gson.Gson
+import com.jiangdg.ausbc.IDermaScopeFrameListener
+import com.jiangdg.ausbc.MultiCameraClient.Companion.lis
+import com.kl.minttisdk.ble.callback.IBleConnectStatusListener
+import com.mintti.visionsdk.ble.callback.IBleConnectionListener
+import com.opentok.android.Publisher
 import com.sdk.alveoairsdk.PDFReport
 import com.sdk.alveoairsdk.StartSpirometryTest
 import com.sdk.alveoairsdk.interfaces.SpirometryCallback
@@ -56,6 +82,7 @@ import retrofit2.Call
 import retrofit2.Callback
 import retrofit2.Response
 import java.io.File
+import java.nio.ByteBuffer
 import java.util.TreeMap
 import java.util.UUID
 
@@ -63,10 +90,11 @@ import java.util.UUID
  * MainActivity hosts the appointment list UI, handles search, filtering,
  * pagination, permission checks, file uploads, and invokes video calls and spirometry tests.
  */
-class MainActivity : AppCompatActivity(), AppointmentAdapter.CheckPermission, SpirometryCallback {
+class MainActivity : AppCompatActivity(), AppointmentAdapter.CheckPermission, SpirometryCallback,
+    IWeightScaleListener, IDermaScopeFrameListener {
 
     private var endCallMap: HashMap<String, String> = HashMap()
-    private lateinit var binding: ActivityMainBinding
+    lateinit var binding: ActivityMainBinding
     private lateinit var adapter: AppointmentAdapter
     var type: String = "scheduled"
 
@@ -87,6 +115,9 @@ class MainActivity : AppCompatActivity(), AppointmentAdapter.CheckPermission, Sp
     private var reqDocName = ""
     private var reqAppId = ""
     lateinit var mSocket: Socket
+    var key = ""
+
+    var isStopped = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -94,6 +125,93 @@ class MainActivity : AppCompatActivity(), AppointmentAdapter.CheckPermission, Sp
         setContentView(binding.root)
         uiInit()
         initLauncher()
+        com.kl.minttisdk.ble.BleManager.getInstance().addConnectionListener(lis)
+        com.mintti.visionsdk.ble.BleManager.getInstance().addConnectionListener(minttiLis)
+    }
+
+    fun openDialog() {
+        Log.e("onConnectSuccess", "onConnectSuccess")
+
+        runOnUiThread {
+            binding.layoutRipplepulse.visibility = View.GONE
+            binding.layoutRipplepulse.stopRippleAnimation()
+            binding.layoutRipplepulse.visibility = View.GONE
+            binding.loaderImage.visibility = View.GONE
+
+            when (position + 1) {
+                2 -> {
+                    key = Constants.TEMPERATURE
+                    TemperatureDialog.showTemperatureDialog(this@MainActivity)
+                }
+
+                3 -> {
+                    key = Constants.BLOOD_PRESSURE
+                    BloodPressureDialog.showBPDialog(this@MainActivity)
+                }
+
+                4 -> {
+
+                }
+
+                5 -> {
+                    key = Constants.BLOOD_GLUCOSE
+                    BloodGlucoseDialog.showBGDialog(this@MainActivity)
+                }
+
+                6 -> {
+                    key = Constants.BLOOD_OXYGEN
+                    SpO2Dialog.showSpO2Dialog(this@MainActivity)
+                }
+
+                7 -> {
+                    key = Constants.ECG.lowercase()
+                    ECGDialog.showECGDialog(this@MainActivity)
+                }
+
+                8 -> {
+
+                }
+            }
+        }
+    }
+
+    var minttiLis: IBleConnectionListener = object : IBleConnectionListener {
+        override fun onConnectSuccess(s: String) {
+            openDialog()
+            Log.e("IBleConnectionListener", "onConnectSuccess" +s)
+        }
+
+        override fun onConnectFailed(s: String) {
+            Log.e("IBleConnectionListener", "onConnectFailed")
+        }
+
+        override fun onDisconnected(s: String, b: Boolean) {
+            Log.e("IBleConnectionListener", "onDisConnected")
+        }
+    }
+
+    val lis: IBleConnectStatusListener = object : IBleConnectStatusListener {
+        override fun onConnectFail(p0: String?, p1: Int) {
+            Log.e("IBleConnectionListener", "fail")
+        }
+
+        override fun onConnectSuccess(p0: String?) {
+            key = Constants.STETHOSCOPE
+            StethoscopeDialog.showStethoscopeDialog(this@MainActivity)
+        }
+
+        override fun onUpdateParamsSuccess() {
+            Log.e("onUpdateParamsSuccess", "onUpdateParamsSuccess")
+        }
+
+        override fun onUpdateParamsFail() {
+            Log.e("onUpdateParamsFail", "onUpdateParamsFail")
+        }
+
+        override fun onDisConnected(p0: String?, p1: Boolean, p2: Int) {
+            Log.e("onDisConnected", "onDisConnected")
+        }
+
     }
 
     private fun uiInit() {
@@ -183,6 +301,251 @@ class MainActivity : AppCompatActivity(), AppointmentAdapter.CheckPermission, Sp
             )
             finish()
         }
+
+        setupTestingDeviceAdapter()
+    }
+
+    private fun setupTestingDeviceAdapter() {
+        callAdapter()
+    }
+
+    private fun callAdapter() {
+
+        val layoutManager =
+            LinearLayoutManager(this, LinearLayoutManager.VERTICAL, false)
+        binding.deviceRecycler.layoutManager = layoutManager
+
+//        adapter = AppointmentAdapter(this@MainActivity, this@MainActivity)
+//        binding.appointmentRecycler.adapter = adapter
+
+
+        binding.menuLayout.visibility = View.VISIBLE
+        val adapter = DevicesItemAdapter(this@MainActivity, getDeviceList())
+        binding.deviceRecycler.adapter = adapter
+    }
+
+    private fun getDeviceList(): ArrayList<DevicesListModel> {
+        val list = ArrayList<DevicesListModel>()
+        list.add(
+            DevicesListModel(
+                "1",
+                R.drawable.ic_stethoscope_white,
+                getString(R.string.stethoscope)
+            )
+        )
+        list.add(
+            DevicesListModel(
+                "2",
+                R.drawable.ic_thermometer_white,
+                getString(R.string.temperature)
+            )
+        )
+        list.add(DevicesListModel("3", R.drawable.ic_bp, getString(R.string.bp)))
+        // list.add(DevicesListModel("4", R.drawable.ic_height_white, getString(R.string.height)))
+        list.add(DevicesListModel("4", R.drawable.ic_weight_white, getString(R.string.weight)))
+        list.add(
+            DevicesListModel(
+                "5",
+                R.drawable.ic_sugar_blood_level,
+                getString(R.string.blood_sugar)
+            )
+        )
+        //SPO2
+        list.add(
+            DevicesListModel(
+                "6",
+                R.drawable.ic_oximeter,
+                getString(R.string.blood_oxygen_saturation)
+            )
+        )
+        list.add(
+            DevicesListModel(
+                "7",
+                R.drawable.ic_ecg,
+                getString(R.string.ecg)
+            )
+        )
+
+        list.add(
+            DevicesListModel(
+                "8",
+                R.drawable.ic_spirometer_white,
+                getString(R.string.spirometer)
+            )
+        )
+
+        list.add(
+            DevicesListModel(
+                "9",
+                R.drawable.ic_dermascope,
+                getString(R.string.dermascope)
+            )
+        )
+
+        list.add(
+            DevicesListModel(
+                "10",
+                R.drawable.ic_autoscope,
+                getString(R.string.autoscope)
+            )
+        )
+
+        return list
+    }
+
+    var position = 0
+
+    fun openDeviceDialog(position: Int, name: String) {
+        this.position = position
+        binding.menuLayout.visibility = View.GONE
+
+        binding.deviceLayout.visibility - View.GONE
+
+        var imageId = 0
+        when (position + 1) {
+            1 -> {
+                imageId = R.drawable.ic_stethoscope_white
+                binding.loaderImage.setBackgroundResource(R.drawable.ic_stethoscope)
+
+                BluetoothDevicesList.scanDeviceList(this)
+            }
+
+            2 -> {
+                imageId = R.drawable.ic_thermometer_white
+                binding.loaderImage.setBackgroundResource(R.drawable.ic_thermometer)
+
+                MinttiBluetoothDevicesList.scanDeviceList(this)
+            }
+
+            3 -> {
+                imageId = R.drawable.ic_bp
+                binding.loaderImage.setBackgroundResource(R.drawable.ic_hypertension)
+                MinttiBluetoothDevicesList.scanDeviceList(this)
+            }
+
+
+            4 -> {
+                imageId = R.drawable.ic_weight_white
+                binding.loaderImage.setBackgroundResource(R.drawable.ic_weight)
+
+                WeightDeviceListDialog.showWeightDevicesDialog(this)
+            }
+
+            5 -> {
+                imageId = R.drawable.ic_sugar_blood_level
+                binding.loaderImage.setBackgroundResource(R.drawable.ic_blood_sugar)
+                MinttiBluetoothDevicesList.scanDeviceList(this)
+            }
+
+            6 -> {
+                imageId = R.drawable.ic_oximeter
+                binding.loaderImage.setBackgroundResource(R.drawable.ic_blood_oxygen)
+                MinttiBluetoothDevicesList.scanDeviceList(this)
+            }
+
+            7 -> {
+                imageId = R.drawable.ic_ecg
+                binding.loaderImage.setBackgroundResource(R.drawable.ic_ecg_bg)
+                MinttiBluetoothDevicesList.scanDeviceList(this)
+            }
+
+            8 -> {
+
+                imageId = R.drawable.ic_spirometer_white
+                binding.loaderImage.setBackgroundResource(R.drawable.ic_spirometer)
+                callSpirometerClass()
+
+            }
+
+            9 -> {
+                key = Constants.DERMASCOPE
+                imageId = R.drawable.ic_dermascope
+                binding.loaderImage.setBackgroundResource(R.drawable.ic_dermascope_bg)
+//                MicroscopeDialog.openMicroscope(this, binding.microScope, mSession)
+                MicroscopeDialog.openMicroscope(this, binding.microScope, null)
+//                binding.remoteVideo.visibility = View.VISIBLE
+                binding.microScope.visibility = View.VISIBLE
+                binding.llConnectDoctor.visibility = View.VISIBLE
+                isStopped = false
+
+                dummyVideo()
+
+            }
+
+            10 -> {
+                key = Constants.AUTOSCOPE
+                imageId = R.drawable.ic_autoscope
+                binding.loaderImage.setBackgroundResource(R.drawable.ic_autoscope_bg)
+                MicroscopeDialog.openAutoScope(this, binding.microScope)
+
+//                binding.remoteVideo.visibility = View.VISIBLE
+                binding.microScope.visibility = View.VISIBLE
+                binding.llConnectDoctor.visibility = View.VISIBLE
+                isStopped = false
+
+               dummyVideo()
+            }
+        }
+
+        //binding.loaderImage.setImageResource(R.drawable.ic_height)
+
+
+    }
+
+    var handler: Handler? = null
+    var updateTextTask: Runnable? = null
+
+
+    private fun dummyVideo() {
+//        emitDevice()
+        customCapturer = BitmapVideoCapturer()
+        dermaScopePublisher = Publisher.Builder(this)
+            .capturer(customCapturer)
+            .audioTrack(false)
+            .build()
+//        mSession!!.publish(dermaScopePublisher)
+
+
+        val numbers: IntArray = intArrayOf(
+            R.drawable.ic_autoscope, R.drawable.ic_dermascope,
+            R.drawable.ic_spirometer, R.drawable.ic_blood_oxygen, R.drawable.ic_video_unmute
+        )
+
+        handler = Handler(Looper.getMainLooper())
+
+        updateTextTask = object : Runnable {
+            override fun run() {
+                val i = (0..4).random()
+                Log.e("handler", "handler_$i")
+                val myBitmap = BitmapFactory.decodeResource(
+                    resources,
+                    numbers[i]
+                )
+                customCapturer!!.onBitmapReceived(myBitmap)
+                handler!!.postDelayed(this, 200)
+            }
+        }
+
+        handler!!.post(updateTextTask!!)
+    }
+
+    var isPipMode = false
+    private fun callSpirometerClass() {
+        Constants.SPIRO = true
+        Constants.SPIRO_DOCTORNAME = "DR RKS"
+        val d = windowManager
+            .defaultDisplay
+        val p = Point()
+        d.getSize(p)
+        val width = p.x
+        val height = p.y
+
+        //  val ratio = Rational(width, height)
+        val ratio = Rational(60, 60)
+        val pip_Builder = PictureInPictureParams.Builder()
+        pip_Builder.setAspectRatio(ratio).build()
+        isPipMode = true
+        enterPictureInPictureMode(pip_Builder.build())
     }
 
     private fun setSelectedColor(cardView: CardView, textView: CustomTextView) {
@@ -283,51 +646,51 @@ class MainActivity : AppCompatActivity(), AppointmentAdapter.CheckPermission, Sp
     }
 
     private fun callAppointmentListApi(i: Int) {
-        CustomProgressDialog.showDialog(this)
-
-        val call = RetrofitClient.getApiClient().callAppointmentListApi(
-            SessionHandler.get(this@MainActivity, Constants.KIOSK_ID)!!, type, page.toString(),
-            "10"
-        )
-        call.enqueue(object : Callback<AppointmentListResponse> {
-            override fun onResponse(
-                call: Call<AppointmentListResponse>,
-                response: Response<AppointmentListResponse>
-            ) {
-                try {
-                    CustomProgressDialog.dismissDialog()
-                    if (response.isSuccessful) {
-                        if (response.code() == 200) {
-                            isLoading = false
-                            adapter.addData(response.body()!!.data.patientsList, i, type)
-                            totalPage = response.body()!!.data.totalRecords
-
-                            if (page == 1 && response.body()!!.data.patientsList.isEmpty()) {
-                                binding.appointmentRecycler.visibility = View.GONE
-                                binding.noDataFound.visibility = View.VISIBLE
-                            } else {
-                                binding.appointmentRecycler.visibility = View.VISIBLE
-                                binding.noDataFound.visibility = View.GONE
-                            }
-                        }
-                    } else {
-                        AppUtils.showToast(
-                            this@MainActivity,
-                            response.message()
-                        )
-                    }
-                } catch (e: Exception) {
-                    e.printStackTrace()
-                }
-            }
-
-            override fun onFailure(call: Call<AppointmentListResponse>, t: Throwable) {
-                Log.e("", "onFailure ${t.message}")
-                binding.appointmentRecycler.visibility = View.GONE
-                binding.noDataFound.visibility = View.VISIBLE
-                CustomProgressDialog.dismissDialog()
-            }
-        })
+//        CustomProgressDialog.showDialog(this)
+//
+//        val call = RetrofitClient.getApiClient().callAppointmentListApi(
+//            SessionHandler.get(this@MainActivity, Constants.KIOSK_ID)!!, type, page.toString(),
+//            "10"
+//        )
+//        call.enqueue(object : Callback<AppointmentListResponse> {
+//            override fun onResponse(
+//                call: Call<AppointmentListResponse>,
+//                response: Response<AppointmentListResponse>
+//            ) {
+//                try {
+//                    CustomProgressDialog.dismissDialog()
+//                    if (response.isSuccessful) {
+//                        if (response.code() == 200) {
+//                            isLoading = false
+//                            adapter.addData(response.body()!!.data.patientsList, i, type)
+//                            totalPage = response.body()!!.data.totalRecords
+//
+//                            if (page == 1 && response.body()!!.data.patientsList.isEmpty()) {
+//                                binding.appointmentRecycler.visibility = View.GONE
+//                                binding.noDataFound.visibility = View.VISIBLE
+//                            } else {
+//                                binding.appointmentRecycler.visibility = View.VISIBLE
+//                                binding.noDataFound.visibility = View.GONE
+//                            }
+//                        }
+//                    } else {
+//                        AppUtils.showToast(
+//                            this@MainActivity,
+//                            response.message()
+//                        )
+//                    }
+//                } catch (e: Exception) {
+//                    e.printStackTrace()
+//                }
+//            }
+//
+//            override fun onFailure(call: Call<AppointmentListResponse>, t: Throwable) {
+//                Log.e("", "onFailure ${t.message}")
+//                binding.appointmentRecycler.visibility = View.GONE
+//                binding.noDataFound.visibility = View.VISIBLE
+//                CustomProgressDialog.dismissDialog()
+//            }
+//        })
 
     }
 
@@ -731,6 +1094,65 @@ class MainActivity : AppCompatActivity(), AppointmentAdapter.CheckPermission, Sp
                 CustomProgressDialog.dismissDialog()
             }
         })
+    }
+
+    override fun loader(isLoading: Boolean) {
+        runOnUiThread {
+            if (isLoading)
+                CustomProgressDialog.showDialog(this@MainActivity)
+            else
+                CustomProgressDialog.dismissDialog()
+        }
+    }
+
+    override fun weightValue(weight: String) {
+        runOnUiThread {
+
+            val json = "\"" + weight + "\""
+
+            Log.e("WEIGHT == json", json)
+//            showLayouts(json, null)
+            WeightDeviceListDialog.showWeightDetailsDialog(this@MainActivity, weight)
+        }
+    }
+
+    private var dermaScopePublisher: Publisher? = null
+    var customCapturer: BitmapVideoCapturer? = null
+
+
+    override fun dermaFrame(byteBuffer: ByteBuffer) {
+        //ToastUtils.show("dermaFrame")
+        //customCapturer.onFrameReceived(byteBuffer)
+    }
+
+    override fun dermaFrame(bitmap: Bitmap, width: Int, height: Int) {
+        /*    if(dermaScopePublisher == null) {
+                Log.e("dermaScopePublisher","Created")
+                dermaScopePublisher = Publisher.Builder(this@VideoCallActivity)
+                    .capturer(customCapturer)
+                    .build()
+
+                mSession!!.publish(dermaScopePublisher)
+                customCapturer.onBitmapReceived(bitmap)
+            }
+            customCapturer.onBitmapReceived(bitmap)*/
+        if (!isStopped) {
+            runOnUiThread {
+                if (dermaScopePublisher == null) {
+//                    emitDevice()
+                    customCapturer = BitmapVideoCapturer()
+                    dermaScopePublisher = Publisher.Builder(this)
+                        .capturer(customCapturer)
+                        .audioTrack(false)
+                        .build()
+//                    mSession!!.publish(dermaScopePublisher)
+                    customCapturer!!.onBitmapReceived(bitmap, width, height)
+
+                } else {
+                    customCapturer!!.onBitmapReceived(bitmap, width, height)
+                }
+            }
+        }
     }
 
 }

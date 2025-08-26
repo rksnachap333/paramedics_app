@@ -850,7 +850,7 @@ class VideoCallActivity : AppCompatActivity(), Session.SessionListener,
                 imageId = R.drawable.ic_weight_white
                 binding.loaderImage.setBackgroundResource(R.drawable.ic_weight)
 
-                WeightDeviceListDialog.showWeightDevicesDialog(this)
+//                WeightDeviceListDialog.showWeightDevicesDialog(this)
             }
 
             5 -> {
@@ -1616,7 +1616,7 @@ class VideoCallActivity : AppCompatActivity(), Session.SessionListener,
 
             Log.e("json", json)
             showLayouts(json, null)
-            WeightDeviceListDialog.showWeightDetailsDialog(this@VideoCallActivity, weight)
+//            WeightDeviceListDialog.showWeightDetailsDialog(this@VideoCallActivity, weight)
         }
     }
 }

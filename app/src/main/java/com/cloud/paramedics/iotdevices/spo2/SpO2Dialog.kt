@@ -17,6 +17,7 @@ import androidx.appcompat.app.AlertDialog
 import com.cloud.paramedics.R
 import com.cloud.paramedics.databinding.DialogSpoBinding
 import com.cloud.paramedics.iotdevices.stethoscope.StethoscopeDialog
+import com.cloud.paramedics.main.MainActivity
 import com.cloud.paramedics.video.VideoCallActivity
 import com.kl.vision_ecg.ble.HandleBleData.reset
 import com.mintti.visionsdk.ble.BleManager
@@ -34,7 +35,8 @@ object SpO2Dialog : IBleWriteResponse, ISpo2ResultListener,
 
     lateinit var alertDialog: AlertDialog
     lateinit var bind: DialogSpoBinding
-    lateinit var mContext: VideoCallActivity
+//    lateinit var mContext: VideoCallActivity
+    lateinit var mContext: MainActivity
 
     private const val MSG_SPO = 0
     private const val MSG_HR = 1
@@ -50,6 +52,87 @@ object SpO2Dialog : IBleWriteResponse, ISpo2ResultListener,
     private var mPrevHr = 0
 
     fun showSpO2Dialog(context: VideoCallActivity) {
+        initListener()
+        val displayRectangle = Rect()
+        val window: Window = context.window
+//        mContext = context
+        window.decorView.getWindowVisibleDisplayFrame(displayRectangle)
+
+        val dialogBuilder: AlertDialog.Builder =
+            AlertDialog.Builder(context, R.style.RoundedCornersDialog)
+
+        val inflater: LayoutInflater = context.layoutInflater
+        bind = DialogSpoBinding.inflate(inflater)
+        dialogBuilder.setView(bind.root)
+
+        alertDialog = dialogBuilder.create()
+
+
+        alertDialog.window!!.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
+        alertDialog.window!!.decorView.setBackgroundResource(R.drawable.dialog_bg)
+
+        alertDialog.window!!.setLayout(
+            (displayRectangle.width() * 0.7f).toInt(),
+            (displayRectangle.height() * 0.8f).toInt()
+        )
+
+        //   alertDialog.setCancelable(false)
+
+        bind.boWaveView.setDrawWave(oxWave)
+        mHandler = Handler(Looper.getMainLooper(), this)
+
+        bind.btMeasureBo.setOnClickListener(View.OnClickListener {
+            if (bind.btMeasureBo.text.equals(mContext.getString(R.string.start_measure))) {
+                reset()
+                BleManager.getInstance().startMeasure(MeasureType.TYPE_SPO2, this)
+                bind.btMeasureBo.text = mContext.getString(R.string.end_measure)
+            } else {
+                BleManager.getInstance().stopMeasure(MeasureType.TYPE_SPO2, this)
+                bind.btMeasureBo.text = mContext.getString(R.string.start_measure)
+                isMeasureEnd = true
+                mHandler!!.postDelayed({ oxWave.clear() }, 500)
+                val json =
+                    "{\"heart_rate\":\"" + bind.tvHr.text.toString() + "\"," +
+                            "\"blood_oxygen\":\"" + bind.tvSpo2.text.toString() + "\"" + "}"
+                Log.e("json", json)
+//                mContext.showLayouts(json, null)
+            }
+        })
+
+        bind.submit.setOnClickListener(object : View.OnClickListener {
+            override fun onClick(p0: View?) {
+                alertDialog.dismiss()
+
+                context.callBloodOxygenApi(
+                    bind.tvSpo2.text.toString() + " " + bind.tvHr.text.toString(),
+                    bind.tvHr.text.toString()
+                )
+            }
+        })
+
+        alertDialog.setOnDismissListener {
+            BleManager.getInstance().disconnect()
+            context.binding.menuLayout.visibility = View.GONE
+            context.binding.connectDoctor.visibility = View.VISIBLE
+            context.binding.llConnectDoctor.visibility = View.VISIBLE
+
+            context.binding.layoutRipplepulse.visibility = View.GONE
+            context.binding.layoutRipplepulse.stopRippleAnimation()
+            context.binding.layoutRipplepulse.visibility = View.GONE
+            context.binding.loaderImage.visibility = View.GONE
+        }
+
+        try {
+            if (!(context as Activity).isFinishing) {
+                alertDialog.show()
+            }
+        }
+        catch (e: WindowManager.BadTokenException) {
+            e.printStackTrace()
+        }
+
+    }
+    fun showSpO2Dialog(context: MainActivity) {
         initListener()
         val displayRectangle = Rect()
         val window: Window = context.window
@@ -93,7 +176,7 @@ object SpO2Dialog : IBleWriteResponse, ISpo2ResultListener,
                     "{\"heart_rate\":\"" + bind.tvHr.text.toString() + "\"," +
                             "\"blood_oxygen\":\"" + bind.tvSpo2.text.toString() + "\"" + "}"
                 Log.e("json", json)
-                mContext.showLayouts(json, null)
+//                mContext.showLayouts(json, null)
             }
         })
 
@@ -101,17 +184,17 @@ object SpO2Dialog : IBleWriteResponse, ISpo2ResultListener,
             override fun onClick(p0: View?) {
                 alertDialog.dismiss()
 
-                context.callBloodOxygenApi(
-                    bind.tvSpo2.text.toString() + " " + bind.tvHr.text.toString(),
-                    bind.tvHr.text.toString()
-                )
+//                context.callBloodOxygenApi(
+//                    bind.tvSpo2.text.toString() + " " + bind.tvHr.text.toString(),
+//                    bind.tvHr.text.toString()
+//                )
             }
         })
 
         alertDialog.setOnDismissListener {
             BleManager.getInstance().disconnect()
             context.binding.menuLayout.visibility = View.GONE
-            context.binding.connectDoctor.visibility = View.VISIBLE
+//            context.binding.connectDoctor.visibility = View.VISIBLE
             context.binding.llConnectDoctor.visibility = View.VISIBLE
 
             context.binding.layoutRipplepulse.visibility = View.GONE

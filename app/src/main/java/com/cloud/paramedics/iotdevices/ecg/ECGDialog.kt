@@ -19,6 +19,7 @@ import androidx.appcompat.app.AlertDialog
 import com.cloud.paramedics.R
 import com.cloud.paramedics.databinding.DialogEcgBinding
 import com.cloud.paramedics.iotdevices.stethoscope.StethoscopeDialog
+import com.cloud.paramedics.main.MainActivity
 import com.cloud.paramedics.utils.AppUtils
 import com.cloud.paramedics.utils.TimeUtils
 import com.cloud.paramedics.video.VideoCallActivity
@@ -45,7 +46,8 @@ object ECGDialog : IBleWriteResponse, IEcgResultListener,
 
     lateinit var alertDialog: AlertDialog
     lateinit var bind: DialogEcgBinding
-    lateinit var mContext: VideoCallActivity
+//    lateinit var mContext: VideoCallActivity
+    lateinit var mContext: MainActivity
     private var ecgFile: File? = null
     private var fosEcg: FileOutputStream? = null
     private var dataOutputStream: BufferedOutputStream? = null
@@ -61,7 +63,7 @@ object ECGDialog : IBleWriteResponse, IEcgResultListener,
 
         val displayRectangle = Rect()
         val window: Window = context.window
-        mContext = context
+//        mContext = context
         window.decorView.getWindowVisibleDisplayFrame(displayRectangle)
 
         val dialogBuilder: AlertDialog.Builder =
@@ -172,6 +174,122 @@ object ECGDialog : IBleWriteResponse, IEcgResultListener,
         }
 
     }
+    fun showECGDialog(context: MainActivity) {
+
+
+        val displayRectangle = Rect()
+        val window: Window = context.window
+        mContext = context
+        window.decorView.getWindowVisibleDisplayFrame(displayRectangle)
+
+        val dialogBuilder: AlertDialog.Builder =
+            AlertDialog.Builder(context, R.style.RoundedCornersDialog)
+
+        val inflater: LayoutInflater = context.layoutInflater
+        bind = DialogEcgBinding.inflate(inflater)
+        dialogBuilder.setView(bind.root)
+
+        alertDialog = dialogBuilder.create()
+
+
+        alertDialog.window!!.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
+        alertDialog.window!!.decorView.setBackgroundResource(R.drawable.dialog_bg)
+
+        alertDialog.window!!.setLayout(
+            (displayRectangle.width() * 0.7f).toInt(),
+            (displayRectangle.height() * 0.8f).toInt()
+        )
+
+        //   alertDialog.setCancelable(false)
+
+        bind.gainSpinner.setOnItemSelectedListener(object :
+            AdapterView.OnItemSelectedListener {
+            override fun onItemSelected(
+                parent: AdapterView<*>?,
+                view: View,
+                position: Int,
+                id: Long
+            ) {
+                when (position) {
+                    0 -> {
+                        bind.ecgView.gain = 1f
+                    }
+
+                    1 -> {
+                        bind.ecgView.gain = 2f
+                    }
+
+                    else -> {
+                        bind.ecgView.gain = 5f
+                    }
+                }
+            }
+
+            override fun onNothingSelected(parent: AdapterView<*>?) {}
+        })
+
+        when (bind.ecgView.gain) {
+            1f -> {
+                bind.gainSpinner.setSelection(0)
+            }
+
+            2f -> {
+                bind.gainSpinner.setSelection(1)
+            }
+
+            else -> {
+                bind.gainSpinner.setSelection(2)
+            }
+        }
+
+        if (BleManager.getInstance().isConnected) {
+            bind.ecgView.setSampleRate(BleManager.getInstance().sampleRate)
+        }
+
+
+        bind.btMeasureEcg.setOnClickListener(View.OnClickListener {
+            if (bind.btMeasureEcg.text.equals(mContext.getString(R.string.start_measure))) {
+                startMeasure()
+            } else {
+                stopMeasure()
+            }
+        })
+
+        bind.submit.setOnClickListener(object : View.OnClickListener {
+            override fun onClick(p0: View?) {
+                alertDialog.dismiss()
+
+//                context.callEcgApi(
+//                    bind.tvAvgHrValue.text.toString(), bind.tvRrMaxValue.text.toString(),
+//                    bind.tvRrMinValue.text.toString(), bind.tvRespValue.text.toString(),
+//                    bind.tvHrvValue.text.toString(), ecgFile!!, fileRequestBody
+//                )
+            }
+
+        })
+
+        alertDialog.setOnDismissListener {
+            BleManager.getInstance().disconnect()
+            context.binding.menuLayout.visibility = View.GONE
+//            context.binding.connectDoctor.visibility = View.VISIBLE
+            context.binding.llConnectDoctor.visibility = View.VISIBLE
+
+            context.binding.layoutRipplepulse.visibility = View.GONE
+            context.binding.layoutRipplepulse.stopRippleAnimation()
+            context.binding.layoutRipplepulse.visibility = View.GONE
+            context.binding.loaderImage.visibility = View.GONE
+        }
+
+        try {
+            if (!(context as Activity).isFinishing) {
+                alertDialog.show()
+            }
+        }
+        catch (e: WindowManager.BadTokenException) {
+            e.printStackTrace()
+        }
+
+    }
 
     private fun startMeasure() {
         BleManager.getInstance().setEcgResultListener(null)
@@ -258,7 +376,7 @@ object ECGDialog : IBleWriteResponse, IEcgResultListener,
                         "\"hrv\":\"" + bind.tvHrvValue.text.toString() + "\"" +
                         "}"
             Log.e("json", json)
-            mContext.showLayouts(json, ecgFile)
+//            mContext.showLayouts(json, ecgFile)
         })
     }
 
